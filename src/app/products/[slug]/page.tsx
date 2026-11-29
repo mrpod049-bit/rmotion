@@ -13,7 +13,7 @@ import { formatPriceFrom } from "@/lib/price";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FicheTechniqueButton from "@/components/FicheTechniqueButton";
 import { absoluteUrl } from "@/lib/absolute-url";
-import { descriptionToHtml, descriptionExcerpt, stripHtml, buildTocAndAnchors, wrapSections } from "@/lib/richtext";
+import { descriptionToHtml, descriptionExcerpt, stripHtml, buildTocAndAnchors, wrapSections, optimizeDescriptionImages } from "@/lib/richtext";
 import DescriptionToc from "@/components/DescriptionToc";
 
 const SITE = "https://www.rmotion.fr";
@@ -90,7 +90,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
 
   // Description HTML + sommaire (ancres sur les H2/H3) pour la section pleine largeur.
   const { html: descriptionHtml, toc } = buildTocAndAnchors(
-    descriptionToHtml(machine.description)
+    optimizeDescriptionImages(descriptionToHtml(machine.description))
   );
   // Isole chaque section (image + titre + texte) dans un conteneur BFC pour un
   // habillage propre (titre aligné avec son texte à côté de l'image, sans débordement).

@@ -121,6 +121,35 @@ export function wrapSections(html: string): string {
   return sections.map((s) => `<section class="desc-sec">${s.join("")}</section>`).join("");
 }
 
+// Hôte des images uploadées (Vercel Blob) — seul hôte distant autorisé par
+// next.config (images.remotePatterns). On n'optimise que celles-là.
+const BLOB_HOST = /\.public\.blob\.vercel-storage\.com\//i;
+
+/**
+ * Réécrit les <img> d'une description pour qu'elles passent par l'optimiseur
+ * d'images de Next (/_next/image) au lieu d'être servies brutes depuis Vercel
+ * Blob. Les images uploadées en pleine résolution (jusqu'à plusieurs Mo, 3000+ px)
+ * deviennent des WebP redimensionnés de quelques dizaines de Ko : chargement
+ * fiable et rapide, surtout sur mobile / connexion lente (où un fichier brut
+ * lourd pouvait « ne pas charger »). On ajoute aussi loading="lazy" et
+ * decoding="async". Seules les images Blob sont touchées ; les autres attributs
+ * (dont data-align pour l'habillage) sont préservés. w=1200 et q=75 sont des
+ * valeurs autorisées par next.config (deviceSizes par défaut + images.qualities).
+ */
+export function optimizeDescriptionImages(html: string, width = 1200, quality = 75): string {
+  return (html ?? "").replace(/<img\b[^>]*>/gi, (tag) => {
+    const srcMatch = tag.match(/\ssrc\s*=\s*(["'])([\s\S]*?)\1/i);
+    if (!srcMatch) return tag;
+    const src = srcMatch[2];
+    if (!BLOB_HOST.test(src)) return tag; // on n'optimise que les images Blob
+    const optimized = `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
+    let out = tag.replace(srcMatch[0], ` src="${optimized}"`);
+    if (!/\sloading\s*=/i.test(out)) out = out.replace(/<img\b/i, '<img loading="lazy"');
+    if (!/\sdecoding\s*=/i.test(out)) out = out.replace(/<img\b/i, '<img decoding="async"');
+    return out;
+  });
+}
+
 /** Une entrée de sommaire : un sous-titre H2 ou H3 de la description. */
 export type TocItem = { id: string; text: string; level: 2 | 3 };
 
