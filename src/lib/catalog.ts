@@ -26,7 +26,7 @@ export const getMachines = cachedRead(
        FROM machines m
        JOIN categories c ON c.id = m.category_id
        WHERE m.published = true
-       ORDER BY c.type, m.name`
+       ORDER BY c.type, c.name, m.name`
     );
     return res.rows as CatalogMachine[];
   },

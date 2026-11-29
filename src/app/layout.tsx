@@ -92,7 +92,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   // Liste légère des produits pour le menu déroulant « Produits » (lecture cachée).
   const machines = await getMachines(locale === "en");
-  const navProducts = machines.map((m) => ({ slug: m.slug, name: m.name, type: m.type }));
+  const navProducts = machines.map((m) => ({ slug: m.slug, name: m.name, type: m.type, category: m.category }));
   return (
     <html lang={locale} className={`${geist.variable} h-full bg-white`}>
       <body className="min-h-full flex flex-col text-gray-900 antialiased font-sans">

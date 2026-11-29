@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localeFromPathname, localizeHref } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { groupByCategory } from "@/lib/group";
 
-type NavProduct = { slug: string; name: string; type: string };
+type NavProduct = { slug: string; name: string; type: string; category: string };
 
 export default function Nav({ products = [] }: { products?: NavProduct[] }) {
   const path = usePathname();
@@ -26,32 +27,49 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
   ];
   const active = (href: string) => path.startsWith(href);
 
-  const laserProducts = products.filter((p) => p.type === "laser");
-  const cncProducts = products.filter((p) => p.type === "cnc");
+  const laserGroups = groupByCategory(products.filter((p) => p.type === "laser"));
+  const cncGroups = groupByCategory(products.filter((p) => p.type === "cnc"));
 
   const tabClass = (isActive: boolean) =>
     `flex-1 text-[1.2rem] 2xl:text-[1.4rem] px-3 flex items-center justify-center text-center whitespace-nowrap transition-colors ${
       isActive ? "bg-gray-900 text-white font-medium" : "text-gray-500 hover:bg-gray-900 hover:text-white"
     }`;
 
-  // Colonne du menu déroulant : lien vers la page catégorie + chaque produit.
-  const DropdownColumn = ({ label, href, items }: { label: string; href: string; items: NavProduct[] }) => (
+  // Colonne du menu déroulant : lien vers la page catégorie (Laser / CNC),
+  // puis chaque sous-catégorie existante (Gravure laser fibre, Centres
+  // d'usinage, …) avec ses machines listées dessous.
+  const DropdownColumn = ({
+    label,
+    href,
+    groups,
+  }: {
+    label: string;
+    href: string;
+    groups: { category: string; items: NavProduct[] }[];
+  }) => (
     <div>
-      <Link href={href} className="block text-[0.95rem] font-semibold text-gray-900 hover:underline mb-2">
+      <Link href={href} className="block text-[0.95rem] font-semibold text-gray-900 hover:underline mb-3">
         {label}
       </Link>
-      <ul className="space-y-1.5">
-        {items.map((p) => (
-          <li key={p.slug}>
-            <Link
-              href={L(`/products/${p.slug}`)}
-              className="block text-sm text-gray-500 hover:text-gray-900 transition-colors"
-            >
-              {p.name}
-            </Link>
-          </li>
+      <div className="space-y-3">
+        {groups.map((g) => (
+          <div key={g.category}>
+            <div className="text-xs font-medium uppercase tracking-wide text-gray-400 mb-1.5">{g.category}</div>
+            <ul className="space-y-1.5">
+              {g.items.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={L(`/products/${p.slug}`)}
+                    className="block text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 
@@ -116,8 +134,8 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               >
                 {t.allMachines}
               </Link>
-              <DropdownColumn label={d.machines.laserGroup} href={L("/products/laser")} items={laserProducts} />
-              <DropdownColumn label={d.machines.cncGroup} href={L("/products/cnc")} items={cncProducts} />
+              <DropdownColumn label={d.machines.laserGroup} href={L("/products/laser")} groups={laserGroups} />
+              <DropdownColumn label={d.machines.cncGroup} href={L("/products/cnc")} groups={cncGroups} />
             </div>
           </div>
 
@@ -177,23 +195,35 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
           >
             {t.products}
           </Link>
-          {/* Sous-menu produits : pages catégorie + chaque produit */}
+          {/* Sous-menu produits : pages catégorie (Laser / CNC) + sous-catégories
+              existantes avec leurs machines. */}
           <div className="bg-gray-50 border-b border-gray-100">
-            <Link href={L("/products/laser")} onClick={close} className="block pl-10 pr-6 py-3 text-sm font-medium text-gray-800">
-              {d.machines.laserGroup}
-            </Link>
-            {laserProducts.map((p) => (
-              <Link key={p.slug} href={L(`/products/${p.slug}`)} onClick={close} className="block pl-14 pr-6 py-2.5 text-sm text-gray-500">
-                {p.name}
-              </Link>
-            ))}
-            <Link href={L("/products/cnc")} onClick={close} className="block pl-10 pr-6 py-3 text-sm font-medium text-gray-800">
-              {d.machines.cncGroup}
-            </Link>
-            {cncProducts.map((p) => (
-              <Link key={p.slug} href={L(`/products/${p.slug}`)} onClick={close} className="block pl-14 pr-6 py-2.5 text-sm text-gray-500">
-                {p.name}
-              </Link>
+            {[
+              { label: d.machines.laserGroup, href: "/products/laser", groups: laserGroups },
+              { label: d.machines.cncGroup, href: "/products/cnc", groups: cncGroups },
+            ].map((grp) => (
+              <div key={grp.href}>
+                <Link href={L(grp.href)} onClick={close} className="block pl-10 pr-6 py-3 text-sm font-medium text-gray-800">
+                  {grp.label}
+                </Link>
+                {grp.groups.map((g) => (
+                  <div key={g.category}>
+                    <div className="pl-14 pr-6 pt-2 pb-1 text-xs font-medium uppercase tracking-wide text-gray-400">
+                      {g.category}
+                    </div>
+                    {g.items.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={L(`/products/${p.slug}`)}
+                        onClick={close}
+                        className="block pl-16 pr-6 py-2 text-sm text-gray-500"
+                      >
+                        {p.name}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
             ))}
           </div>
           {otherLinks.map((l) => (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ProductCard from "@/components/ProductCard";
 import { getMachines } from "@/lib/catalog";
+import { groupByCategory } from "@/lib/group";
 import { getT } from "@/i18n/server";
 import { localizeHref } from "@/i18n/config";
 
@@ -43,15 +44,23 @@ export default async function MachinesPage() {
             <h2 className="text-lg font-medium group-hover:underline">{group.label}</h2>
             <span className="text-sm text-gray-400 group-hover:text-gray-700">→</span>
           </Link>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {group.items.map((m, mi) => (
-              <ProductCard
-                key={m.id}
-                m={m}
-                locale={locale}
-                priceFromLabel={t.machine.priceFrom}
-                priority={gi === 0 && mi === 0}
-              />
+          {/* Sous-catégories existantes (Gravure laser fibre, Centres d'usinage, …) */}
+          <div className="space-y-12">
+            {groupByCategory(group.items).map((sub, si) => (
+              <div key={sub.category}>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-5">{sub.category}</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {sub.items.map((m, mi) => (
+                    <ProductCard
+                      key={m.id}
+                      m={m}
+                      locale={locale}
+                      priceFromLabel={t.machine.priceFrom}
+                      priority={gi === 0 && si === 0 && mi === 0}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
