@@ -54,7 +54,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
       <div className="space-y-3">
         {groups.map((g) => (
           <div key={g.category}>
-            <div className="text-xs font-medium uppercase tracking-wide text-gray-400 mb-1.5">{g.category}</div>
+            <div className="text-xs font-medium uppercase tracking-wide text-gray-900 mb-1.5">{g.category}</div>
             <ul className="space-y-1.5">
               {g.items.map((p) => (
                 <li key={p.slug}>
@@ -134,8 +134,8 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               >
                 {t.allMachines}
               </Link>
-              <DropdownColumn label={d.machines.laserGroup} href={L("/products/laser")} groups={laserGroups} />
-              <DropdownColumn label={d.machines.cncGroup} href={L("/products/cnc")} groups={cncGroups} />
+              <DropdownColumn label="Laser" href={L("/products/laser")} groups={laserGroups} />
+              <DropdownColumn label="CNC" href={L("/products/cnc")} groups={cncGroups} />
             </div>
           </div>
 
