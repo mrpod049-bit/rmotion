@@ -1,6 +1,9 @@
 // Pixel Meta — chargé uniquement après consentement (voir MetaPixel.tsx).
 // L'ID de pixel n'est pas un secret : il est de toute façon visible côté navigateur.
-export const META_PIXEL_ID = "3760686240780257";
+// DÉSACTIVÉ (2026-12-08) : l'ancien pixel 3760686240780257 appartient à un compte
+// publicitaire Meta piraté. Vide = aucun script Meta chargé, aucun événement envoyé.
+// Remettre ici l'ID du nouveau pixel (nouveau portefeuille business) pour réactiver.
+export const META_PIXEL_ID = "";
 export const CONSENT_KEY = "rm-consent-v1";
 
 type Fbq = ((...args: unknown[]) => void) & {
@@ -42,6 +45,10 @@ export function denyPixel(): void {
 // Injecte le code de base du pixel, l'initialise, puis vide la file d'attente (idempotent).
 export function loadPixel(): void {
   if (typeof window === "undefined") return;
+  if (!META_PIXEL_ID) {
+    denyPixel(); // pixel désactivé : on vide et on bloque la file d'attente
+    return;
+  }
   if (!window.fbq) {
     const fbq = function (...args: unknown[]) {
       if (fbq.callMethod) fbq.callMethod(...args);
@@ -68,7 +75,7 @@ export function loadPixel(): void {
 // no-op définitif si le consentement a été refusé. `eventId` (optionnel) doit
 // être identique à celui envoyé au serveur (CAPI) pour la déduplication Meta.
 export function pixelTrack(event: string, params?: Record<string, unknown>, eventId?: string): void {
-  if (typeof window === "undefined" || denied) return;
+  if (typeof window === "undefined" || denied || !META_PIXEL_ID) return;
   const opts: PixelOptions | undefined = eventId ? { eventID: eventId } : undefined;
   if (ready && typeof window.fbq === "function") window.fbq("track", event, params, opts);
   else pending.push([event, params, opts]);

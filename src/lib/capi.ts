@@ -64,7 +64,7 @@ export type CapiEvent = {
 // Envoie un événement à l'API de conversions Meta.
 export async function sendCapiEvent(ev: CapiEvent): Promise<void> {
   const token = process.env.META_CAPI_TOKEN;
-  if (!token) return; // pas encore configuré -> no-op
+  if (!token || !PIXEL_ID) return; // pas configuré (ou pixel désactivé) -> no-op
 
   const user: Record<string, unknown> = {};
   const em = hashEmail(ev.userData.email);
