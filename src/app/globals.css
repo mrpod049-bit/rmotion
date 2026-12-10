@@ -206,3 +206,14 @@ body:has(.rm-home) .site-footer {
 .rm-faq[open] .rm-faq-chevron {
   transform: rotate(180deg);
 }
+
+/* Sur téléphone, iOS zoome la page quand on touche un champ dont le texte fait
+   moins de 16 px. On force 16 px sur les champs en dessous de 640 px de large
+   (règle hors @layer : elle passe devant les utilitaires text-sm). */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
