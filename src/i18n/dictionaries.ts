@@ -15,7 +15,7 @@ const fr = {
     closeMenu: "Fermer le menu",
     switchTo: "English",
     mainNav: "Navigation principale",
-    topBar: "Pièces détachées en stock en France · Technicien joignable en semaine, 8\u00a0h – 18\u00a0h",
+    topBar: "Service après-vente français · Assistance technique du lundi au vendredi, 8\u00a0h – 18\u00a0h",
   },
   home: {
     hero: {
@@ -49,14 +49,14 @@ const fr = {
         { title: "On parle de votre besoin", text: "Par téléphone ou à l'atelier\u00a0: ce que vous voulez produire, en quelle quantité, dans quelle matière." },
         { title: "Un devis clair", text: "La bonne machine, les options utiles, un prix détaillé. Rien de superflu." },
         { title: "Livraison et installation", text: "On livre, on installe et on vérifie avec vous que tout tourne." },
-        { title: "Suivi et SAV", text: "Un technicien joignable en semaine et des pièces détachées en stock en France si besoin." },
+        { title: "Suivi et SAV", text: "Un service après-vente et une assistance technique français, avec des pièces détachées disponibles en 48\u00a0h si besoin." },
       ],
     },
     why: {
       title: "Pourquoi nous choisir\u00a0?",
       items: [
-        "Un interlocuteur en France, joignable en semaine de 8\u00a0h à 18\u00a0h",
-        "Pièces critiques en stock en France, disponibles sous 48\u00a0h",
+        "Une assistance technique française, joignable du lundi au vendredi de 8\u00a0h à 18\u00a0h",
+        "Un service après-vente français, avec des pièces détachées disponibles en 48\u00a0h",
         "Un accompagnement de la livraison à la mise en production",
         "Démonstration possible dans notre atelier à {city}",
         "Garantie 1\u00a0an, hors pièces d'usure",
@@ -81,7 +81,7 @@ const fr = {
       link: "Consultez nos guides →",
       items: [
         { q: "Peut-on voir une machine avant d'acheter\u00a0?", a: "Oui, dans notre atelier à {city}, sur rendez-vous, à partir de janvier 2027." },
-        { q: "Que se passe-t-il en cas de panne\u00a0?", a: "Un technicien est joignable en semaine de 8\u00a0h à 18\u00a0h, avec télédépannage. Les pièces critiques sont en stock en France, disponibles sous 48\u00a0h, et la garantie d'un an couvre la machine, hors pièces d'usure." },
+        { q: "Que se passe-t-il en cas de panne\u00a0?", a: "Notre assistance technique française est joignable du lundi au vendredi de 8\u00a0h à 18\u00a0h. Les pièces détachées sont disponibles en 48\u00a0h, et la garantie d'un an couvre la machine, hors pièces d'usure." },
         { q: "Quels sont les délais de livraison\u00a0?", a: "" },
         { q: "Quelle installation électrique faut-il prévoir\u00a0?", a: "" },
         { q: "Proposez-vous des solutions de financement\u00a0?", a: "" },
@@ -340,7 +340,7 @@ const en: Dictionary = {
     closeMenu: "Close menu",
     switchTo: "Français",
     mainNav: "Main navigation",
-    topBar: "Spare parts in stock in France · Technician available on weekdays, 8\u00a0am – 6\u00a0pm",
+    topBar: "French after-sales service · Technical support Monday to Friday, 8\u00a0am – 6\u00a0pm",
   },
   home: {
     hero: {
@@ -374,14 +374,14 @@ const en: Dictionary = {
         { title: "We talk about your needs", text: "By phone or at the workshop: what you want to produce, in what quantity, in which material." },
         { title: "A clear quote", text: "The right machine, the useful options, a detailed price. Nothing superfluous." },
         { title: "Delivery and installation", text: "We deliver, install and check with you that everything runs." },
-        { title: "Follow-up and after-sales", text: "A technician you can reach on weekdays, and spare parts in stock in France if needed." },
+        { title: "Follow-up and after-sales", text: "French after-sales service and technical support, with spare parts available within 48 hours if needed." },
       ],
     },
     why: {
       title: "Why choose us?",
       items: [
-        "A contact in France, available on weekdays from 8\u00a0am to 6\u00a0pm",
-        "Critical parts in stock in France, available within 48 hours",
+        "French technical support, available Monday to Friday from 8\u00a0am to 6\u00a0pm",
+        "French after-sales service, with spare parts available within 48 hours",
         "Support from delivery all the way to production",
         "Demonstrations available at our workshop in {city}",
         "1-year warranty, excluding wear parts",
@@ -404,7 +404,7 @@ const en: Dictionary = {
       link: "Read our guides →",
       items: [
         { q: "Can I see a machine before buying?", a: "Yes, at our workshop in {city}, by appointment, from January 2027." },
-        { q: "What happens if a machine breaks down?", a: "A technician is reachable on weekdays from 8\u00a0am to 6\u00a0pm, with remote troubleshooting. Critical parts are in stock in France, available within 48 hours, and the one-year warranty covers the machine, excluding wear parts." },
+        { q: "What happens if a machine breaks down?", a: "Our French technical support is available Monday to Friday from 8\u00a0am to 6\u00a0pm. Spare parts are available within 48 hours, and the one-year warranty covers the machine, excluding wear parts." },
         { q: "What are the delivery lead times?", a: "" },
         { q: "What electrical installation do I need?", a: "" },
         { q: "Do you offer financing options?", a: "" },
