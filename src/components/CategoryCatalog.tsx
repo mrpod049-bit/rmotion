@@ -1,52 +1,88 @@
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
+import HomeProductCard from "@/components/home/HomeProductCard";
+import { container, h2Class, btnPrimary, btnOutline } from "@/components/home/ui";
 import { localizeHref, type Locale } from "@/i18n/config";
 import type { CatalogMachine } from "@/lib/catalog";
 
+export type CardLabels = { priceFrom: string; priceSuffix: string; details: string };
+
 // Corps d'une page catégorie (laser ou CNC) : titre, intro, grille de produits,
-// et bloc d'aide. Réutilisé par /products/laser et /products/cnc.
+// et bloc d'aide. Réutilisé par /products/laser et /products/cnc. Même charte
+// que l'accueil : graisse normale, titres bleu du logo, mêmes cartes machines.
 export default function CategoryCatalog({
   locale,
   items,
-  priceFromLabel,
+  labels,
   content,
   help,
 }: {
   locale: Locale;
   items: CatalogMachine[];
-  priceFromLabel: string;
+  labels: CardLabels;
   content: { title: string; subtitle: string; intro: readonly string[] };
   help: { title: string; text: string; project: string; quote: string };
 }) {
   const L = (href: string) => localizeHref(href, locale);
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-semibold mb-2">{content.title}</h1>
-      <p className="text-gray-500 mb-6">{content.subtitle}</p>
-      <div className="max-w-3xl space-y-4 text-gray-600 leading-relaxed mb-14">
+    <div className={`${container} py-16`}>
+      <h1 className={`${h2Class} text-rm-blue mb-3`}>{content.title}</h1>
+      <p className="text-lg text-rm-muted mb-6">{content.subtitle}</p>
+      <div className="max-w-3xl space-y-4 text-rm-ink leading-relaxed mb-14">
         {content.intro.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {items.map((m, i) => (
-          <ProductCard key={m.id} m={m} locale={locale} priceFromLabel={priceFromLabel} priority={i === 0} />
-        ))}
-      </div>
+      <MachineCards items={items} locale={locale} labels={labels} className="mb-16" />
 
-      <section className="border-t border-gray-200 pt-10">
-        <h2 className="text-lg font-semibold mb-2">{help.title}</h2>
-        <p className="text-gray-600 max-w-2xl mb-5 leading-relaxed">{help.text}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link href={L("/projet")} className="inline-block border border-gray-300 px-5 py-2.5 rounded hover:border-gray-500 transition-colors">
-            {help.project}
-          </Link>
-          <Link href={L("/devis")} className="inline-block bg-rm-blue text-white px-5 py-2.5 rounded hover:bg-rm-blue/85 transition-colors">
-            {help.quote}
-          </Link>
-        </div>
-      </section>
+      <CatalogHelp help={help} L={L} />
     </div>
+  );
+}
+
+// Grille de cartes machines identique à celle de l'accueil.
+export function MachineCards({
+  items,
+  locale,
+  labels,
+  className = "",
+  priorityFirst = true,
+}: {
+  items: CatalogMachine[];
+  locale: Locale;
+  labels: CardLabels;
+  className?: string;
+  priorityFirst?: boolean;
+}) {
+  return (
+    <div className={`grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-6 ${className}`}>
+      {items.map((m, i) => (
+        <HomeProductCard key={m.id} m={m} locale={locale} labels={labels} priority={priorityFirst && i === 0} />
+      ))}
+    </div>
+  );
+}
+
+// Bloc « Besoin d'aide pour choisir ? » en bas des pages catalogue.
+export function CatalogHelp({
+  help,
+  L,
+}: {
+  help: { title: string; text: string; project: string; quote: string };
+  L: (href: string) => string;
+}) {
+  return (
+    <section className="border-t border-rm-line pt-10">
+      <h2 className="font-display font-normal text-[28px] leading-[1.15] text-rm-blue mb-3">{help.title}</h2>
+      <p className="text-rm-ink max-w-2xl mb-6 leading-relaxed">{help.text}</p>
+      <div className="flex flex-wrap gap-3">
+        <Link href={L("/projet")} className={btnOutline}>
+          {help.project}
+        </Link>
+        <Link href={L("/devis")} className={btnPrimary}>
+          {help.quote}
+        </Link>
+      </div>
+    </section>
   );
 }

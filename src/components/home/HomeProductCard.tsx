@@ -18,10 +18,12 @@ export default function HomeProductCard({
   m,
   locale,
   labels,
+  priority = false,
 }: {
   m: CatalogMachine;
   locale: Locale;
   labels: { priceFrom: string; priceSuffix: string; details: string };
+  priority?: boolean;
 }) {
   const price = formatEuro(m.price_range, locale);
   const image = m.images?.find(Boolean);
@@ -37,6 +39,7 @@ export default function HomeProductCard({
               src={image}
               alt={`${m.name} (${m.category})`}
               fill
+              priority={priority}
               sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 360px"
               className="object-contain"
             />

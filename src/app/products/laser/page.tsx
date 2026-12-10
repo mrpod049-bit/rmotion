@@ -24,7 +24,7 @@ export default async function LaserProductsPage() {
     <CategoryCatalog
       locale={locale}
       items={items}
-      priceFromLabel={t.machine.priceFrom}
+      labels={{ priceFrom: t.home.priceFrom, priceSuffix: t.home.priceSuffix, details: t.home.details }}
       content={t.productsLaser}
       help={{
         title: t.machines.helpTitle,
