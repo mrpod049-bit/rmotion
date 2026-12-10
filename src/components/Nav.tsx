@@ -31,12 +31,14 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
   const laserGroups = groupByCategory(products.filter((p) => p.type === "laser"));
   const cncGroups = groupByCategory(products.filter((p) => p.type === "cnc"));
 
+  // Onglets pleine hauteur : au survol, fond bleu du logo et texte blanc (comme le
+  // site en ligne). L'onglet de la page courante reste souligné.
   const linkClass = (isActive: boolean) =>
-    `flex items-center gap-1.5 py-2 whitespace-nowrap transition-colors decoration-2 underline-offset-8 hover:underline ${
-      isActive ? "text-rm-blue underline" : "text-rm-blue"
+    `h-full flex items-center gap-1.5 px-4 whitespace-nowrap text-rm-blue transition-colors hover:bg-rm-blue hover:text-white decoration-2 underline-offset-8 ${
+      isActive ? "underline" : ""
     }`;
 
-  const soonBadge = <span className="text-[11px] font-normal text-rm-blue">{t.soon}</span>;
+  const soonBadge = <span className="text-[11px] font-normal opacity-80">{t.soon}</span>;
 
   // Colonne du menu déroulant : lien vers la page catégorie (Laser / CNC),
   // puis chaque sous-catégorie existante (Gravure laser fibre, Centres
@@ -114,7 +116,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
       </div>
 
       <header className="sticky top-0 z-50 bg-white border-b border-rm-line font-body">
-        <div className="max-w-[1200px] mx-auto px-6 py-3 xl:py-4 flex items-center justify-between gap-4 xl:gap-8">
+        <div className="max-w-[1200px] mx-auto px-6 py-3 xl:py-0 xl:h-[76px] flex items-center xl:items-stretch justify-between gap-4 xl:gap-8">
           <Link href={L("/")} className="flex items-center shrink-0" onClick={close}>
             <Image
               src="/logo.png"
@@ -128,10 +130,14 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
           </Link>
 
           {/* Navigation desktop */}
-          <nav aria-label={t.mainNav} className="hidden xl:flex items-center gap-7 text-[15px] font-normal">
+          <nav aria-label={t.mainNav} className="hidden xl:flex items-stretch text-[15px] font-normal">
             {/* Machines : lien (→ /products) + menu déroulant au survol / focus clavier */}
-            <div className="relative group">
-              <Link href={productsHref} className={linkClass(active(productsHref))} aria-haspopup="true">
+            <div className="relative group flex">
+              <Link
+                href={productsHref}
+                className={`${linkClass(active(productsHref))} group-hover:bg-rm-blue group-hover:text-white group-focus-within:bg-rm-blue group-focus-within:text-white`}
+                aria-haspopup="true"
+              >
                 {t.products}
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 9l6 6 6-6" />
@@ -159,11 +165,11 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
             ))}
           </nav>
 
-          <div className="hidden xl:flex items-center gap-[18px]">
+          <div className="hidden xl:flex items-stretch gap-[18px]">
             {langSwitch}
             <Link
               href={L("/devis")}
-              className="bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-[15px] px-[18px] py-3 rounded-md whitespace-nowrap transition-colors"
+              className="flex items-center bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-[15px] px-6 whitespace-nowrap transition-colors"
             >
               {t.quote}
             </Link>
