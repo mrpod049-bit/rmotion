@@ -32,18 +32,18 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
   const cncGroups = groupByCategory(products.filter((p) => p.type === "cnc"));
 
   const linkClass = (isActive: boolean) =>
-    `flex items-center gap-1.5 py-2 whitespace-nowrap transition-colors hover:text-rm-accent ${
-      isActive ? "text-rm-accent" : "text-rm-navy"
+    `flex items-center gap-1.5 py-2 whitespace-nowrap transition-colors decoration-2 underline-offset-8 hover:underline ${
+      isActive ? "text-rm-blue underline" : "text-rm-blue"
     }`;
 
-  const soonBadge = <span className="text-[11px] font-semibold text-rm-accent">{t.soon}</span>;
+  const soonBadge = <span className="text-[11px] font-semibold text-rm-blue">{t.soon}</span>;
 
   // Colonne du menu déroulant : lien vers la page catégorie (Laser / CNC),
   // puis chaque sous-catégorie existante (Gravure laser fibre, Centres
   // d'usinage, …) avec ses machines listées dessous.
   const dropdownColumn = (label: string, href: string, groups: { category: string; items: NavProduct[] }[]) => (
     <div>
-      <Link href={href} className="block text-[0.95rem] font-semibold text-rm-navy hover:text-rm-accent mb-3">
+      <Link href={href} className="block text-[0.95rem] font-semibold text-rm-blue hover:underline underline-offset-4 mb-3">
         {label}
       </Link>
       <div className="space-y-3">
@@ -55,7 +55,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                 <li key={p.slug}>
                   <Link
                     href={L(`/products/${p.slug}`)}
-                    className="block text-sm text-rm-ink hover:text-rm-accent transition-colors"
+                    className="block text-sm text-rm-ink hover:underline underline-offset-4 transition-colors"
                   >
                     {p.name}
                   </Link>
@@ -81,7 +81,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
         lang="fr"
         aria-current={locale === "fr" ? "true" : undefined}
         className={`px-1.5 py-1 transition-colors ${
-          locale === "fr" ? "font-bold text-rm-navy" : "text-rm-muted hover:text-rm-accent"
+          locale === "fr" ? "font-bold text-rm-blue" : "text-rm-muted hover:underline underline-offset-4"
         }`}
       >
         FR
@@ -93,7 +93,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
         lang="en"
         aria-current={locale === "en" ? "true" : undefined}
         className={`px-1.5 py-1 transition-colors ${
-          locale === "en" ? "font-bold text-rm-navy" : "text-rm-muted hover:text-rm-accent"
+          locale === "en" ? "font-bold text-rm-blue" : "text-rm-muted hover:underline underline-offset-4"
         }`}
       >
         EN
@@ -104,10 +104,10 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
   return (
     <>
       {/* Barre utilitaire (défile avec la page ; seul le header reste collé en haut) */}
-      <div className="bg-rm-night text-rm-on-dark text-[13px] font-body">
+      <div className="bg-rm-blue text-rm-on-dark text-[13px] font-body">
         <div className="max-w-[1200px] mx-auto px-6 py-[9px] flex flex-wrap gap-x-6 gap-y-1.5 justify-between items-center">
           <span>{t.topBar}</span>
-          <a href={CONTACT.phoneHref} className="font-semibold text-white hover:text-rm-accent-light transition-colors">
+          <a href={CONTACT.phoneHref} className="font-semibold text-white hover:underline underline-offset-4 transition-colors">
             {CONTACT.phoneDisplay}
           </a>
         </div>
@@ -141,7 +141,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                 <div className="w-[34rem] max-w-[90vw] bg-white border border-rm-line shadow-xl rounded-[10px] p-6 grid grid-cols-2 gap-x-8 gap-y-2 text-left">
                   <Link
                     href={productsHref}
-                    className="col-span-2 pb-2 mb-1 border-b border-rm-line text-sm font-semibold text-rm-navy hover:text-rm-accent"
+                    className="col-span-2 pb-2 mb-1 border-b border-rm-line text-sm font-semibold text-rm-blue hover:underline underline-offset-4"
                   >
                     {t.allMachines}
                   </Link>
@@ -163,7 +163,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
             {langSwitch}
             <Link
               href={L("/devis")}
-              className="bg-rm-accent hover:bg-rm-accent-hover text-white font-semibold text-[15px] px-[18px] py-3 rounded-md whitespace-nowrap transition-colors"
+              className="bg-rm-blue hover:bg-rm-blue/85 text-white font-semibold text-[15px] px-[18px] py-3 rounded-md whitespace-nowrap transition-colors"
             >
               {t.quote}
             </Link>
@@ -178,7 +178,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               aria-label={open ? t.closeMenu : t.openMenu}
               aria-expanded={open}
               aria-controls="menu-mobile"
-              className="flex items-center p-2 -mr-2 text-rm-navy"
+              className="flex items-center p-2 -mr-2 text-rm-blue"
             >
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 {open ? (
@@ -209,7 +209,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               href={productsHref}
               onClick={close}
               className={`block px-6 py-4 text-[15px] font-medium border-b border-rm-line ${
-                active(productsHref) ? "text-rm-accent" : "text-rm-navy"
+                active(productsHref) ? "text-rm-blue underline decoration-2 underline-offset-4" : "text-rm-blue"
               }`}
             >
               {t.products}
@@ -222,7 +222,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                 { label: d.machines.cncGroup, href: "/products/cnc", groups: cncGroups },
               ].map((grp) => (
                 <div key={grp.href}>
-                  <Link href={L(grp.href)} onClick={close} className="block pl-10 pr-6 py-3 text-sm font-semibold text-rm-navy">
+                  <Link href={L(grp.href)} onClick={close} className="block pl-10 pr-6 py-3 text-sm font-semibold text-rm-blue">
                     {grp.label}
                   </Link>
                   {grp.groups.map((g) => (
@@ -251,7 +251,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                 href={l.href}
                 onClick={close}
                 className={`flex items-center gap-1.5 px-6 py-4 text-[15px] font-medium border-b border-rm-line ${
-                  active(l.href) ? "text-rm-accent" : "text-rm-navy"
+                  active(l.href) ? "text-rm-blue underline decoration-2 underline-offset-4" : "text-rm-blue"
                 }`}
               >
                 {l.label}
@@ -262,7 +262,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               <Link
                 href={L("/devis")}
                 onClick={close}
-                className="block text-center bg-rm-accent hover:bg-rm-accent-hover text-white font-semibold text-base px-6 py-[15px] rounded-md transition-colors"
+                className="block text-center bg-rm-blue hover:bg-rm-blue/85 text-white font-semibold text-base px-6 py-[15px] rounded-md transition-colors"
               >
                 {t.quote}
               </Link>

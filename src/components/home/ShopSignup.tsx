@@ -57,7 +57,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
   if (done) {
     return (
       <div role="status" className="rounded-[10px] border border-rm-line bg-white px-5 py-4">
-        <p className="font-semibold text-rm-navy">{t.successTitle}</p>
+        <p className="font-semibold text-rm-blue">{t.successTitle}</p>
         <p className="mt-1 text-sm text-rm-muted">{t.successText}</p>
       </div>
     );
@@ -78,12 +78,12 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
           placeholder={t.placeholder}
           required
           aria-describedby={error ? `${id}-error` : undefined}
-          className="flex-[1_1_200px] min-w-0 h-12 px-3.5 rounded-md border border-[#B8C4D2] bg-white text-rm-navy text-[15px] placeholder:text-[#7A8899] focus:outline-none focus:ring-2 focus:ring-rm-steel/40 focus:border-rm-steel"
+          className="flex-[1_1_200px] min-w-0 h-12 px-3.5 rounded-md border border-[#949494] bg-white text-rm-blue text-[15px] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-rm-blue/40 focus:border-rm-blue"
         />
         <button
           type="submit"
           disabled={sending}
-          className="h-12 px-5 rounded-md bg-rm-accent hover:bg-rm-accent-hover text-white font-semibold text-[15px] cursor-pointer transition-colors disabled:opacity-60"
+          className="h-12 px-5 rounded-md bg-rm-blue hover:bg-rm-blue/85 text-white font-semibold text-[15px] cursor-pointer transition-colors disabled:opacity-60"
         >
           {sending ? n.sending : t.submit}
         </button>
@@ -93,13 +93,13 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-rm-accent"
+          className="mt-0.5 size-4 shrink-0 accent-rm-blue"
         />
         <span>{n.consent}</span>
       </label>
       <p className="mt-2 text-xs text-rm-muted">
         {n.privacyBefore}
-        <Link href={localizeHref("/confidentialite", locale)} className="underline hover:text-rm-accent">
+        <Link href={localizeHref("/confidentialite", locale)} className="underline hover:decoration-2">
           {n.privacyLink}
         </Link>
         {n.privacyAfter}

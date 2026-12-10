@@ -35,7 +35,7 @@ export default async function Footer() {
   ];
 
   return (
-    <footer className="site-footer bg-rm-night text-rm-on-dark text-sm font-body mt-16 sm:mt-24">
+    <footer className="site-footer bg-rm-blue text-rm-on-dark text-sm font-body mt-16 sm:mt-24">
       <div className="max-w-[1200px] mx-auto px-6 pt-14 pb-9 flex flex-wrap gap-x-16 gap-y-8 justify-between">
         {/* Marque */}
         <div className="flex-[1_1_260px] min-w-0">

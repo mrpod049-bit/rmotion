@@ -121,7 +121,7 @@ export default function HeroShowcase({ videos, labels }: Props) {
     <>
       <div
         ref={frameRef}
-        className="relative aspect-[4/3] rounded-[10px] border border-white/15 overflow-hidden bg-rm-night"
+        className="relative aspect-[4/3] rounded-[10px] border border-white/15 overflow-hidden bg-rm-blue"
       >
         {videoKeys.map((key, i) => (
           <video
@@ -157,7 +157,7 @@ export default function HeroShowcase({ videos, labels }: Props) {
         {/* Ombrage du quart supérieur (fond marine dégradé vers la transparence). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-rm-night/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-rm-blue/75 to-transparent"
         />
         <button
           type="button"
@@ -170,7 +170,7 @@ export default function HeroShowcase({ videos, labels }: Props) {
       </div>
       <Link
         href={slide.href}
-        className="absolute left-5 -bottom-[26px] min-w-[240px] rounded-lg bg-white px-[18px] py-3.5 text-rm-navy shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:text-rm-accent transition-colors"
+        className="absolute left-5 -bottom-[26px] min-w-[240px] rounded-lg bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
       >
         <span key={step} className="block motion-safe:animate-[rm-fade-in_.4s_ease-out]">
           <span className="block text-xs text-rm-muted">

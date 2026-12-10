@@ -1,22 +1,16 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Charte du site (accueil, header, footer) : mêmes valeurs RGB et même police que le
-   site en ligne. Marine #0F3151 / #0D2F4E (blocs sombres, pied de page), bleu #184F79
-   (survol #134063) pour boutons et accents. Police : pile système (font-sans de Tailwind). */
+/* Charte du site (accueil, header, footer). UN SEUL bleu : celui du logo (#0A2C4C).
+   Tout le reste est blanc ou gris neutre. Police : pile système (font-sans de Tailwind). */
 @theme inline {
-  --color-rm-navy: #0F3151;
-  --color-rm-night: #0D2F4E;
-  --color-rm-steel: #184F79;
-  --color-rm-accent: #184F79;
-  --color-rm-accent-hover: #134063;
-  --color-rm-accent-light: #A9C7E3; /* teinte claire de #184F79, lisible sur fond marine */
-  --color-rm-surface: #F3F5F8;
-  --color-rm-line: #DCE3EB;
-  --color-rm-ink: #334155;
-  --color-rm-muted: #5B6B7F;
-  --color-rm-on-dark: #C9D6E5;
-  --color-rm-on-dark-strong: #E2E8F0;
+  --color-rm-blue: #0A2C4C;
+  --color-rm-surface: #F5F5F5;
+  --color-rm-line: #E5E5E5;
+  --color-rm-ink: #3D3D3D;
+  --color-rm-muted: #666666;
+  --color-rm-on-dark: #D4D4D4;
+  --color-rm-on-dark-strong: #EDEDED;
   --font-display: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
@@ -187,7 +181,7 @@ body:has(.rm-home) .site-footer {
 
 /* Quadrillage discret (cadre du visuel du hero, en attendant la vidéo). */
 .rm-grid-dark {
-  background-color: #0F2F55;
+  background-color: #0A2C4C;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);

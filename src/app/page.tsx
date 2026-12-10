@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import FicheTechniqueButton from "@/components/FicheTechniqueButton";
@@ -11,7 +12,7 @@ import {
   MailIcon,
   PhoneIcon,
   ShieldIcon,
-  btnNavy,
+  btnPrimary,
   btnLight,
   container,
   h2Class,
@@ -60,7 +61,7 @@ export default async function HomePage() {
   return (
     <div className="rm-home font-body text-rm-ink">
       {/* 1. Hero */}
-      <section className="bg-rm-navy text-white">
+      <section className="bg-rm-blue text-white">
         <HeroRotation slides={heroSlides}>
         <div className={`${container} pt-12 pb-20 sm:pt-[72px] sm:pb-[88px] flex flex-wrap gap-12 items-center`}>
           <div className="flex-[1_1_460px] min-w-0 flex flex-col gap-6">
@@ -91,7 +92,7 @@ export default async function HomePage() {
             </div>
             <p className="text-sm text-rm-on-dark">
               {t.hero.question}{" "}
-              <a href={CONTACT.phoneHref} className="font-semibold text-white underline underline-offset-2 hover:text-rm-accent-light">
+              <a href={CONTACT.phoneHref} className="font-semibold text-white underline underline-offset-2 hover:decoration-2">
                 {CONTACT.phoneDisplay}
               </a>
             </p>
@@ -115,7 +116,7 @@ export default async function HomePage() {
                 {cheapest && minPrice && (
                   <Link
                     href={L(`/products/${cheapest.slug}`)}
-                    className="absolute left-5 -bottom-[26px] rounded-lg bg-white px-[18px] py-3.5 text-rm-navy shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:text-rm-accent transition-colors"
+                    className="absolute left-5 -bottom-[26px] rounded-lg bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
                   >
                     <span className="block text-xs text-rm-muted">
                       {cheapest.name} · {cheapest.category}
@@ -139,11 +140,11 @@ export default async function HomePage() {
             const Icon = [ShieldIcon, BoxIcon, PhoneIcon][i] ?? ShieldIcon;
             return (
               <div key={item.title} className="flex gap-3.5 items-start">
-                <div className="flex-none size-11 rounded-lg bg-rm-navy flex items-center justify-center text-rm-accent-light">
+                <div className="flex-none size-11 rounded-lg bg-rm-blue flex items-center justify-center text-white">
                   <Icon />
                 </div>
                 <div>
-                  <p className="font-semibold text-rm-navy">{item.title}</p>
+                  <p className="font-semibold text-rm-blue">{item.title}</p>
                   <p className="mt-1 text-sm leading-normal text-rm-muted">{item.text}</p>
                 </div>
               </div>
@@ -154,27 +155,27 @@ export default async function HomePage() {
 
       {/* 3. La gamme : CNC d'abord, laser ensuite */}
       <section id="machines" className="bg-white py-[88px] scroll-mt-16">
-        <div className={container}>
-          <RangeHeader title={t.range.cncTitle} link={{ href: L("/products/cnc"), label: t.range.cncLink }} />
-          <MachineGrid items={cnc} locale={locale} labels={priceLabels} />
-          <div className="mt-[72px]">
-            <RangeHeader title={t.range.laserTitle} link={{ href: L("/products/laser"), label: t.range.laserLink }} />
-          </div>
-          <MachineGrid items={laser} locale={locale} labels={priceLabels} />
+        <div className={`${container} flex flex-col gap-10`}>
+          <RangeBlock title={t.range.cncTitle} link={{ href: L("/products/cnc"), label: t.range.cncLink }}>
+            <MachineGrid items={cnc} locale={locale} labels={priceLabels} />
+          </RangeBlock>
+          <RangeBlock title={t.range.laserTitle} link={{ href: L("/products/laser"), label: t.range.laserLink }}>
+            <MachineGrid items={laser} locale={locale} labels={priceLabels} />
+          </RangeBlock>
         </div>
       </section>
 
       {/* 4. Comment ça se passe */}
       <section className="bg-white py-[88px]">
         <div className={container}>
-          <h2 className={`${h2Class} text-rm-navy`}>{t.steps.title}</h2>
+          <h2 className={`${h2Class} text-rm-blue`}>{t.steps.title}</h2>
           <ol className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-7">
             {t.steps.items.map((step, i) => (
-              <li key={step.title} className="border-t-[3px] border-rm-navy pt-5 flex flex-col gap-2">
-                <span aria-hidden="true" className="font-display font-bold text-[40px] leading-none text-rm-accent">
+              <li key={step.title} className="border-t-[3px] border-rm-blue pt-5 flex flex-col gap-2">
+                <span aria-hidden="true" className="font-display font-bold text-[40px] leading-none text-rm-blue">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-display font-bold text-xl text-rm-navy">{step.title}</h3>
+                <h3 className="font-display font-bold text-xl text-rm-blue">{step.title}</h3>
                 <p className="text-[15px] leading-[1.6] text-rm-muted">{step.text}</p>
               </li>
             ))}
@@ -186,13 +187,13 @@ export default async function HomePage() {
       <section className="bg-rm-surface py-[88px]">
         <div className={container}>
           <div className="max-w-[720px]">
-            <h2 className={`${h2Class} text-rm-navy`}>{t.why.title}</h2>
+            <h2 className={`${h2Class} text-rm-blue`}>{t.why.title}</h2>
           </div>
-          <div className="mt-10 rounded-[10px] bg-rm-navy px-6 py-8 sm:px-10 sm:py-9">
+          <div className="mt-10 rounded-[10px] bg-rm-blue px-6 py-8 sm:px-10 sm:py-9">
             <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-10 gap-y-5">
               {why.map((item) => (
                 <li key={item} className="flex gap-3 text-base leading-normal text-rm-on-dark-strong">
-                  <CheckIcon size={20} strokeWidth={2.2} className="flex-none mt-0.5 text-rm-accent-light" />
+                  <CheckIcon size={20} strokeWidth={2.2} className="flex-none mt-0.5 text-white" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -202,7 +203,7 @@ export default async function HomePage() {
       </section>
 
       {/* 6. Philosophie (+ carte fondateur quand elle sera fournie) */}
-      <section className="bg-rm-navy text-white py-[88px]">
+      <section className="bg-rm-blue text-white py-[88px]">
         <div className={`${container} flex flex-wrap gap-12 items-center`}>
           <div className="flex-[1_1_480px] min-w-0">
             <p className="max-w-[880px] font-display font-semibold text-[length:clamp(28px,3vw,40px)] leading-[1.2] text-white">
@@ -211,7 +212,7 @@ export default async function HomePage() {
             <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-rm-on-dark">{t.philosophy.text}</p>
             <Link
               href={L("/philosophie")}
-              className="inline-block mt-5 font-semibold text-white underline underline-offset-2 hover:text-rm-accent-light"
+              className="inline-block mt-5 font-semibold text-white underline underline-offset-2 hover:decoration-2"
             >
               {t.philosophy.link}
             </Link>
@@ -227,7 +228,7 @@ export default async function HomePage() {
               />
               <div className="flex-[1_1_200px] min-w-0">
                 <p className="font-display font-bold text-[22px]">{founder.name}</p>
-                <p className="mt-0.5 text-sm text-rm-accent-light">{t.philosophy.founderRole}</p>
+                <p className="mt-0.5 text-sm text-rm-on-dark">{t.philosophy.founderRole}</p>
                 <p className="mt-3 text-[15px] leading-[1.6] text-rm-on-dark">{founder.bio[locale]}</p>
               </div>
             </div>
@@ -240,10 +241,10 @@ export default async function HomePage() {
         <div className={container}>
           <div className="rounded-xl border border-rm-line p-6 sm:p-10 flex flex-wrap gap-6 items-center justify-between">
             <div className="flex-[1_1_520px] min-w-0">
-              <h2 className="font-display font-bold text-[28px] sm:text-[32px] leading-[1.15] text-rm-navy">{t.custom.title}</h2>
+              <h2 className="font-display font-bold text-[28px] sm:text-[32px] leading-[1.15] text-rm-blue">{t.custom.title}</h2>
               <p className="mt-2.5 text-base leading-[1.6]">{t.custom.text}</p>
             </div>
-            <Link href={L("/projet")} className={btnNavy}>
+            <Link href={L("/projet")} className={btnPrimary}>
               {t.custom.cta}
             </Link>
           </div>
@@ -255,16 +256,16 @@ export default async function HomePage() {
         <section id="faq" className="bg-rm-surface py-[88px] scroll-mt-16">
           <div className={`${container} flex flex-wrap gap-x-16 gap-y-10`}>
             <div className="flex-[1_1_320px] min-w-0">
-              <h2 className={`${h2Class} text-rm-navy`}>{t.faq.title}</h2>
+              <h2 className={`${h2Class} text-rm-blue`}>{t.faq.title}</h2>
               <p className="mt-3 text-base leading-[1.6]">{t.faq.text}</p>
-              <Link href={L("/articles")} className="inline-block mt-2 font-semibold text-rm-navy underline underline-offset-2 hover:text-rm-accent">
+              <Link href={L("/articles")} className="inline-block mt-2 font-semibold text-rm-blue underline underline-offset-2 hover:decoration-2">
                 {t.faq.link}
               </Link>
             </div>
             <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-3">
               {faq.map((item) => (
                 <details key={item.q} className="rm-faq group rounded-lg border border-rm-line bg-white px-[22px]">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-semibold text-rm-navy">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-semibold text-rm-blue">
                     <span>{item.q}</span>
                     <ChevronIcon size={20} strokeWidth={2} className="rm-faq-chevron flex-none transition-transform" />
                   </summary>
@@ -277,7 +278,7 @@ export default async function HomePage() {
       )}
 
       {/* 9. Parlons de votre atelier */}
-      <section id="contact" className="bg-rm-navy text-white py-[88px] scroll-mt-16">
+      <section id="contact" className="bg-rm-blue text-white py-[88px] scroll-mt-16">
         <div className={container}>
           <h2 className="font-display font-bold text-[length:clamp(34px,3.6vw,48px)] leading-[1.08]">{t.contact.title}</h2>
           <p className="mt-4 max-w-[520px] text-lg leading-[1.6] text-rm-on-dark">{t.contact.text}</p>
@@ -287,12 +288,12 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-base font-semibold">
-            <a href={CONTACT.phoneHref} className="flex items-center gap-2.5 text-white hover:text-rm-accent-light">
-              <PhoneIcon size={20} className="text-rm-accent-light" />
+            <a href={CONTACT.phoneHref} className="flex items-center gap-2.5 text-white hover:underline underline-offset-4">
+              <PhoneIcon size={20} className="text-white" />
               {CONTACT.phoneDisplay}
             </a>
-            <a href={CONTACT.emailHref} className="flex items-center gap-2.5 text-white hover:text-rm-accent-light">
-              <MailIcon size={20} className="text-rm-accent-light" />
+            <a href={CONTACT.emailHref} className="flex items-center gap-2.5 text-white hover:underline underline-offset-4">
+              <MailIcon size={20} className="text-white" />
               {CONTACT.email}
             </a>
           </div>
@@ -303,7 +304,7 @@ export default async function HomePage() {
       <section className="bg-rm-surface py-14">
         <div className={`${container} flex flex-wrap gap-x-16 gap-y-7 items-end justify-between`}>
           <div className="flex-[1_1_480px] min-w-0">
-            <h2 className="max-w-[640px] font-display font-bold text-[24px] sm:text-[28px] leading-[1.2] text-rm-navy">{t.shop.title}</h2>
+            <h2 className="max-w-[640px] font-display font-bold text-[24px] sm:text-[28px] leading-[1.2] text-rm-blue">{t.shop.title}</h2>
           </div>
           <div className="flex-[1_1_380px] min-w-0 max-w-[480px]">
             <ShopSignup locale={locale} />
@@ -314,15 +315,25 @@ export default async function HomePage() {
   );
 }
 
-function RangeHeader({ title, link }: { title: string; link: { href: string; label: string } }) {
+// Bloc d'une gamme (CNC ou laser) : fond bleu, angles droits, cartes machines blanches.
+function RangeBlock({
+  title,
+  link,
+  children,
+}: {
+  title: string;
+  link: { href: string; label: string };
+  children: ReactNode;
+}) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h2 className={`${h2Class} text-rm-navy`}>{title}</h2>
+    <div className="bg-rm-blue px-4 py-8 sm:px-10 sm:py-11">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 className={`${h2Class} text-white`}>{title}</h2>
+        <Link href={link.href} className="font-semibold text-white underline-offset-4 hover:underline">
+          {link.label}
+        </Link>
       </div>
-      <Link href={link.href} className="font-semibold text-rm-navy hover:text-rm-accent">
-        {link.label}
-      </Link>
+      {children}
     </div>
   );
 }
