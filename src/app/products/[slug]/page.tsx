@@ -309,8 +309,9 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {/* FAQ — visible + JSON-LD FAQPage (utile référencement Google et IA) */}
-      <div className="mt-16 max-w-2xl">
+      {/* FAQ — visible + JSON-LD FAQPage (utile référencement Google et IA).
+          Pleine largeur de la page, comme la description au-dessus. */}
+      <div className="mt-16">
         <h2 className="text-lg font-normal mb-4 text-rm-blue">{t.faqTitle}</h2>
         <dl className="divide-y divide-gray-200 border-t border-gray-200">
           {t.faq.map((f) => (
