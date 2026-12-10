@@ -3,7 +3,7 @@ import type { Locale } from "./config";
 // Dictionnaire des textes d'interface (module pur : importable côté client et serveur).
 const fr = {
   nav: {
-    products: "Machines",
+    products: "Nos produits",
     shop: "Outillage",
     soon: "bientôt",
     allMachines: "Toutes les machines",
@@ -103,7 +103,7 @@ const fr = {
   },
   footer: {
     tagline: "Machines laser et CNC compactes pour TPE et PME.",
-    machinesHeading: "Machines",
+    machinesHeading: "Nos produits",
     laser: "Laser",
     cnc: "CNC",
     custom: "Sur mesure",
@@ -328,7 +328,7 @@ export type Dictionary = Widen<typeof fr>;
 
 const en: Dictionary = {
   nav: {
-    products: "Machines",
+    products: "Our products",
     shop: "Tooling",
     soon: "soon",
     allMachines: "All machines",
@@ -426,7 +426,7 @@ const en: Dictionary = {
   },
   footer: {
     tagline: "Compact laser and CNC machines for small businesses.",
-    machinesHeading: "Machines",
+    machinesHeading: "Our products",
     laser: "Laser",
     cnc: "CNC",
     custom: "Custom builds",
