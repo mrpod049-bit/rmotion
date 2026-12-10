@@ -38,9 +38,9 @@ const fr = {
     ],
     range: {
       eyebrow: "La gamme",
-      cncTitle: "Machines CNC",
+      cncTitle: "Usinage, fraisage et tournage",
       cncLink: "Voir les machines CNC →",
-      laserTitle: "Machines laser",
+      laserTitle: "Découpe, marquage, soudure et décapage laser",
       laserLink: "Voir les machines laser →",
     },
     steps: {
@@ -369,9 +369,9 @@ const en: Dictionary = {
     ],
     range: {
       eyebrow: "The range",
-      cncTitle: "CNC machines",
+      cncTitle: "Machining, milling and turning",
       cncLink: "View CNC machines →",
-      laserTitle: "Laser machines",
+      laserTitle: "Laser cutting, marking, welding and cleaning",
       laserLink: "View laser machines →",
     },
     steps: {
