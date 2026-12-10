@@ -35,7 +35,7 @@ function ContactBlock() {
 
   return (
     <div className="mb-12 pb-8 border-b border-gray-200">
-      <p className="text-3xl font-semibold text-gray-900 mb-4">{t.contactHeading}</p>
+      <p className="text-3xl font-normal text-gray-900 mb-4">{t.contactHeading}</p>
       <div className="flex flex-col gap-3 text-sm">
         <div className="flex items-center gap-2">
           <span className="text-gray-500 w-20">{t.contactEmailLabel}</span>
@@ -112,7 +112,7 @@ function DevisForm() {
   if (done) {
     return (
       <div className="text-center py-24">
-        <p className="text-2xl font-semibold mb-3">{t.successTitle}</p>
+        <p className="text-2xl font-normal mb-3">{t.successTitle}</p>
         <p className="text-gray-500 mb-8">{t.successText}</p>
         <button onClick={() => router.push(localizeHref("/", locale))} className="text-sm text-gray-500 hover:text-gray-900">{t.backHome}</button>
       </div>
@@ -122,7 +122,7 @@ function DevisForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">{t.requestTypeLabel}</label>
+        <label className="block text-sm font-normal text-gray-700 mb-1">{t.requestTypeLabel}</label>
         <select
           value={requestType}
           onChange={(e) => setRequestType(e.target.value as "devis" | "general")}
@@ -142,7 +142,7 @@ function DevisForm() {
       </div>
       <Field label={t.machine} name="machine_name" value={form.machine_name} onChange={handleChange} placeholder={t.machinePlaceholder} />
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">{t.message}</label>
+        <label className="block text-sm font-normal text-gray-700 mb-1">{t.message}</label>
         <textarea
           name="message" required rows={5} value={form.message} onChange={handleChange}
           placeholder={t.messagePlaceholder}
@@ -168,7 +168,7 @@ function Field({ label, name, value, onChange, type = "text", required = false, 
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+      <label className="block text-sm font-normal text-gray-700 mb-1">{label}</label>
       <input
         type={type} name={name} value={value} onChange={onChange}
         required={required} placeholder={placeholder}
@@ -183,7 +183,7 @@ export default function DevisPage() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
       <ContactBlock />
-      <h1 className="text-3xl font-semibold mb-2">{t.title}</h1>
+      <h1 className="text-3xl font-normal mb-2 text-rm-blue">{t.title}</h1>
       <p className="text-gray-500 mb-10">{t.subtitle}</p>
       <Suspense><DevisForm /></Suspense>
     </div>

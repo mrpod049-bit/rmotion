@@ -10,13 +10,13 @@ export const metadata = {
 export default function ConfidentialitePage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-semibold mb-2">Politique de confidentialité</h1>
+      <h1 className="text-3xl font-normal mb-2 text-rm-blue">Politique de confidentialité</h1>
       <p className="text-gray-400 text-sm mb-10">Dernière mise à jour : {new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</p>
 
-      <div className="prose prose-gray max-w-none prose-headings:font-semibold">
+      <div className="prose prose-gray max-w-none prose-headings:font-normal prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal">
         <p>
           La présente politique décrit la manière dont Rmotion collecte, utilise et protège les données personnelles des
-          utilisateurs du site <strong>rmotion.fr</strong>, conformément au Règlement général sur la protection des
+          utilisateurs du site <strong className="font-normal">rmotion.fr</strong>, conformément au Règlement général sur la protection des
           données (RGPD) et à la loi Informatique et Libertés.
         </p>
 
@@ -32,8 +32,8 @@ export default function ConfidentialitePage() {
         <h2>2. Données collectées</h2>
         <p>Nous collectons les données que vous nous transmettez volontairement via nos formulaires :</p>
         <ul>
-          <li><strong>Formulaire de contact</strong> : nom, adresse email, sujet, message.</li>
-          <li><strong>Demande de devis</strong> : nom, société, adresse email, téléphone, machine concernée, message.</li>
+          <li><strong className="font-normal">Formulaire de contact</strong> : nom, adresse email, sujet, message.</li>
+          <li><strong className="font-normal">Demande de devis</strong> : nom, société, adresse email, téléphone, machine concernée, message.</li>
         </ul>
         <p>
           Aucune donnée sensible n&apos;est demandée. Vous n&apos;êtes pas tenu de renseigner les champs facultatifs
@@ -42,8 +42,8 @@ export default function ConfidentialitePage() {
 
         <h2>3. Finalités et base légale</h2>
         <p>
-          Vos données sont utilisées exclusivement pour <strong>traiter votre demande</strong> (réponse à un message,
-          établissement d&apos;un devis) et vous <strong>recontacter</strong>. La base légale du traitement est votre
+          Vos données sont utilisées exclusivement pour <strong className="font-normal">traiter votre demande</strong> (réponse à un message,
+          établissement d&apos;un devis) et vous <strong className="font-normal">recontacter</strong>. La base légale du traitement est votre
           consentement et/ou l&apos;intérêt légitime de Rmotion à répondre aux demandes commerciales.
         </p>
 
@@ -53,9 +53,9 @@ export default function ConfidentialitePage() {
           par Rmotion et par les prestataires techniques strictement nécessaires au fonctionnement du site :
         </p>
         <ul>
-          <li><strong>Vercel Inc.</strong> — hébergement du site et mesure d&apos;audience (États-Unis).</li>
-          <li><strong>Neon</strong> — hébergement de la base de données, en région Europe (Francfort).</li>
-          <li><strong>Resend</strong> — envoi des emails de notification liés à vos demandes (États-Unis).</li>
+          <li><strong className="font-normal">Vercel Inc.</strong> — hébergement du site et mesure d&apos;audience (États-Unis).</li>
+          <li><strong className="font-normal">Neon</strong> — hébergement de la base de données, en région Europe (Francfort).</li>
+          <li><strong className="font-normal">Resend</strong> — envoi des emails de notification liés à vos demandes (États-Unis).</li>
         </ul>
         <p>
           Certains prestataires étant situés en dehors de l&apos;Union européenne, les transferts éventuels sont
@@ -65,14 +65,14 @@ export default function ConfidentialitePage() {
         <h2>5. Durée de conservation</h2>
         <p>
           Vos données sont conservées le temps nécessaire au traitement de votre demande, puis pendant une durée
-          maximale de <strong>3 ans</strong> à compter de notre dernier contact, à des fins de suivi commercial. Passé ce
+          maximale de <strong className="font-normal">3 ans</strong> à compter de notre dernier contact, à des fins de suivi commercial. Passé ce
           délai, elles sont supprimées.
         </p>
 
         <h2>6. Cookies et mesure d&apos;audience</h2>
         <p>
           Le site utilise l&apos;outil de mesure d&apos;audience de Vercel, qui établit des statistiques de fréquentation
-          <strong> anonymes</strong> (pages vues, provenance, type d&apos;appareil) sans déposer de cookie publicitaire ni
+          <strong className="font-normal"> anonymes</strong> (pages vues, provenance, type d&apos;appareil) sans déposer de cookie publicitaire ni
           permettre de vous identifier. Aucune donnée n&apos;est exploitée à des fins publicitaires.
         </p>
 

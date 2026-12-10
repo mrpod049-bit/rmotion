@@ -234,7 +234,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                 <line x1="12" y1="22.08" x2="12" y2="12" />
               </svg>
-              <span className="text-gray-700">{t.stockLabel} <span className="text-gray-900 font-medium">{t.stockValue}</span>, {t.stockTail}</span>
+              <span className="text-gray-700">{t.stockLabel} <span className="text-gray-900 font-normal">{t.stockValue}</span>, {t.stockTail}</span>
             </div>
             <div className="flex items-start gap-3 px-4 py-3">
               <svg className="w-5 h-5 shrink-0 mt-0.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -250,11 +250,11 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
             Sur mobile, ce bloc remonte juste sous la photo → prix + CTA visibles au 1er scroll. */}
         <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:pl-[50px] mt-10 lg:mt-0">
           <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">{machine.category}</p>
-          <h1 className="text-3xl font-semibold mb-3">{machine.name}</h1>
+          <h1 className="text-3xl font-normal mb-3 text-rm-blue">{machine.name}</h1>
           <p className="text-gray-500 mb-6">{machine.tagline}</p>
 
           {priceLabel && (
-            <p className="text-2xl font-semibold text-gray-900 mb-8">{priceLabel}</p>
+            <p className="text-2xl font-normal text-gray-900 mb-8">{priceLabel}</p>
           )}
 
           <div className="flex flex-wrap gap-3 mb-10">
@@ -274,12 +274,12 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
 
           {/* Caractéristiques */}
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">{t.specs}</h2>
+            <h2 className="text-sm font-normal uppercase tracking-wider mb-4 text-rm-blue">{t.specs}</h2>
             <dl className="border border-gray-200 rounded-lg divide-y divide-gray-200">
               {specEntries.map(([key, val], i) => (
                 <div key={`${key}-${i}`} className="grid grid-cols-2 px-4 py-3 text-sm">
                   <dt className="text-gray-500 first-letter:uppercase">{key.replace(/_/g, " ")}</dt>
-                  <dd className="text-gray-900 font-medium">{val}</dd>
+                  <dd className="text-gray-900 font-normal">{val}</dd>
                 </div>
               ))}
             </dl>
@@ -291,18 +291,18 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
       {/* Description : pleine largeur sous le bloc produit, avec sommaire latéral collant. */}
       {descriptionHtml && (
         <section className="mt-8 lg:mt-10 border-t border-gray-200 pt-8 lg:pt-10">
-          <h2 className="text-lg font-semibold mb-8">{t.description}</h2>
+          <h2 className="text-lg font-normal mb-8 text-rm-blue">{t.description}</h2>
           {hasToc ? (
             <div className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-x-12 xl:gap-x-16">
               <DescriptionToc items={toc} title={t.summary} />
               <div
-                className="prose prose-gray max-w-none prose-headings:font-semibold prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed"
+                className="prose prose-gray max-w-none prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
                 dangerouslySetInnerHTML={{ __html: descriptionHtmlWrapped }}
               />
             </div>
           ) : (
             <div
-              className="prose prose-gray max-w-3xl prose-headings:font-semibold prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed"
+              className="prose prose-gray max-w-3xl prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
               dangerouslySetInnerHTML={{ __html: descriptionHtmlWrapped }}
             />
           )}
@@ -311,11 +311,11 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
 
       {/* FAQ — visible + JSON-LD FAQPage (utile référencement Google et IA) */}
       <div className="mt-16 max-w-2xl">
-        <h2 className="text-lg font-semibold mb-4">{t.faqTitle}</h2>
+        <h2 className="text-lg font-normal mb-4 text-rm-blue">{t.faqTitle}</h2>
         <dl className="divide-y divide-gray-200 border-t border-gray-200">
           {t.faq.map((f) => (
             <div key={f.q} className="py-4">
-              <dt className="font-medium text-gray-900">{f.q}</dt>
+              <dt className="font-normal text-gray-900">{f.q}</dt>
               <dd className="mt-1 text-gray-600 leading-relaxed">{f.a}</dd>
             </div>
           ))}
@@ -325,7 +325,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
       {/* Guides liés — maillage interne vers les articles */}
       {relatedArticles.length > 0 && (
         <div className="mt-16 max-w-2xl">
-          <h2 className="text-lg font-semibold mb-4">{t.learnMore}</h2>
+          <h2 className="text-lg font-normal mb-4 text-rm-blue">{t.learnMore}</h2>
           <ul className="space-y-2">
             {relatedArticles.map((a) => (
               <li key={a.slug}>

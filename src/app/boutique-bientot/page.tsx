@@ -33,8 +33,8 @@ export default async function ShopComingSoon() {
   const L = (h: string) => localizeHref(h, locale);
   return (
     <div className="max-w-3xl mx-auto px-6 py-20 sm:py-28 text-center">
-      <p className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-4">{t.eyebrow}</p>
-      <h1 className="text-3xl sm:text-4xl font-semibold mb-6">{t.title}</h1>
+      <p className="text-sm font-normal uppercase tracking-widest text-gray-500 mb-4">{t.eyebrow}</p>
+      <h1 className="text-3xl sm:text-4xl font-normal mb-6 text-rm-blue">{t.title}</h1>
       <p className="text-gray-600 text-lg mb-10">{t.body}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link href={L("/contact")} className="rounded bg-rm-blue px-6 py-3 text-white hover:bg-rm-blue/85">{t.cta}</Link>

@@ -43,7 +43,7 @@ export default function DescriptionToc({ items, title }: { items: TocItem[]; tit
   return (
     <aside className="hidden lg:block">
       <nav className="sticky top-28">
-        <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">{title}</p>
+        <p className="text-xs font-normal uppercase tracking-wider text-gray-400 mb-3">{title}</p>
         <ul className="text-sm">
           {items.map((item) => (
             <li key={item.id}>
@@ -54,7 +54,7 @@ export default function DescriptionToc({ items, title }: { items: TocItem[]; tit
                   item.level === 3 ? "pl-6" : "pl-3"
                 } ${
                   active === item.id
-                    ? "border-rm-blue text-gray-900 font-medium"
+                    ? "border-rm-blue text-gray-900 font-normal"
                     : "border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-400"
                 }`}
               >

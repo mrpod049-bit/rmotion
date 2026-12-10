@@ -150,12 +150,12 @@ export default function FicheTechniqueButton({
 
             {done ? (
               <div className="text-center py-6">
-                <p className="text-xl font-semibold mb-2">{t.successTitle}</p>
+                <p className="text-xl font-normal mb-2">{t.successTitle}</p>
                 <p className="text-gray-500">{t.successText}</p>
               </div>
             ) : (
               <>
-                <h2 className="text-xl font-semibold mb-1">{t.title}</h2>
+                <h2 className="text-xl font-normal mb-1 text-rm-blue">{t.title}</h2>
                 <p className="text-gray-500 text-sm mb-5">{pick ? t.textPick : `${machineName} — ${t.text}`}</p>
                 <form onSubmit={submit} className="space-y-4">
                   {pick && (

@@ -10,14 +10,14 @@ export const metadata = {
 export default function CguPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-semibold mb-2">Conditions générales d&apos;utilisation</h1>
+      <h1 className="text-3xl font-normal mb-2 text-rm-blue">Conditions générales d&apos;utilisation</h1>
       <p className="text-gray-400 text-sm mb-10">Dernière mise à jour : {new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</p>
 
-      <div className="prose prose-gray max-w-none prose-headings:font-semibold">
+      <div className="prose prose-gray max-w-none prose-headings:font-normal prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal">
         <h2>Article 1 — Objet</h2>
         <p>
           Les présentes conditions générales d&apos;utilisation (ci-après « CGU ») ont pour objet de définir les modalités
-          et conditions d&apos;accès et d&apos;utilisation du site <strong>rmotion.fr</strong> (ci-après « le Site »). Toute
+          et conditions d&apos;accès et d&apos;utilisation du site <strong className="font-normal">rmotion.fr</strong> (ci-après « le Site »). Toute
           navigation sur le Site suppose l&apos;acceptation sans réserve des présentes CGU.
         </p>
 

@@ -38,7 +38,7 @@ export default function ContactPage() {
   if (done) {
     return (
       <div className="max-w-2xl mx-auto px-6 py-16 text-center">
-        <p className="text-2xl font-semibold mb-3">{t.successTitle}</p>
+        <p className="text-2xl font-normal mb-3">{t.successTitle}</p>
         <p className="text-gray-500">{t.successText}</p>
       </div>
     );
@@ -46,14 +46,14 @@ export default function ContactPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-semibold mb-2">{t.title}</h1>
+      <h1 className="text-3xl font-normal mb-2 text-rm-blue">{t.title}</h1>
       <p className="text-gray-500 mb-10">{t.subtitle}</p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {[{ label: t.name, name: "nom", required: true }, { label: t.email, name: "email", required: true }].map((f) => (
             <div key={f.name}>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{f.label}</label>
+              <label className="block text-sm font-normal text-gray-700 mb-1">{f.label}</label>
               <input
                 type={f.name === "email" ? "email" : "text"} name={f.name}
                 value={form[f.name as keyof typeof form]} onChange={handleChange}
@@ -64,14 +64,14 @@ export default function ContactPage() {
           ))}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">{t.subject}</label>
+          <label className="block text-sm font-normal text-gray-700 mb-1">{t.subject}</label>
           <input
             type="text" name="sujet" value={form.sujet} onChange={handleChange}
             className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">{t.message}</label>
+          <label className="block text-sm font-normal text-gray-700 mb-1">{t.message}</label>
           <textarea
             name="message" required rows={5} value={form.message} onChange={handleChange}
             className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
@@ -88,7 +88,7 @@ export default function ContactPage() {
       </form>
 
       <div className="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600">
-        <p className="font-medium text-gray-900 mb-3">{t.directHeading}</p>
+        <p className="font-normal text-gray-900 mb-3">{t.directHeading}</p>
         <ContactLinks />
       </div>
     </div>

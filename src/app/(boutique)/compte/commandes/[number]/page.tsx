@@ -20,7 +20,7 @@ export default async function CustomerOrder({ params }: { params: Promise<{ numb
   return (
     <div className="max-w-4xl mx-auto px-6 py-10">
       <Link href="/compte" className="text-sm text-gray-500 hover:underline">← Mon compte</Link>
-      <h1 className="text-2xl font-semibold mt-2 mb-1">Commande {o.number}</h1>
+      <h1 className="text-2xl font-normal mt-2 mb-1 text-rm-blue">Commande {o.number}</h1>
       <p className="text-sm text-gray-500 mb-6">Passée le {fmtDateTime(o.created_at)}{o.customer_po && ` · votre réf. ${o.customer_po}`} · {ORDER_STATUS[o.status]} · {PAYMENT_STATUS[o.payment_status]}</p>
 
       {o.status !== "cancelled" && o.status !== "pending_payment" && (
@@ -35,10 +35,10 @@ export default async function CustomerOrder({ params }: { params: Promise<{ numb
           Paiement non finalisé. <Link href={`/commande/${o.number}`} className="underline">Finaliser le paiement</Link>
         </p>
       )}
-      {o.tracking_number && <p className="mb-6 text-sm">Suivi {o.carrier} : <strong>{o.tracking_number}</strong> (expédiée le {fmtDate(o.shipped_at)})</p>}
+      {o.tracking_number && <p className="mb-6 text-sm">Suivi {o.carrier} : <strong className="font-normal">{o.tracking_number}</strong> (expédiée le {fmtDate(o.shipped_at)})</p>}
 
       <table className="w-full text-sm mb-4">
-        <thead className="text-left text-gray-500 border-b"><tr><th className="py-1">Réf.</th><th>Désignation</th><th className="text-right">Qté</th><th className="text-right">PU HT</th><th className="text-right">Total HT</th></tr></thead>
+        <thead className="text-left text-gray-500 border-b [&_th]:font-normal"><tr><th className="py-1">Réf.</th><th>Désignation</th><th className="text-right">Qté</th><th className="text-right">PU HT</th><th className="text-right">Total HT</th></tr></thead>
         <tbody className="divide-y divide-gray-100">
           {lines.map((l) => (
             <tr key={l.id}><td className="py-1 font-mono text-xs">{l.sku}</td><td>{l.label}</td><td className="text-right">{l.qty}</td><td className="text-right">{eur(l.unit_price_ht)}</td><td className="text-right">{eur(l.line_total_ht)}</td></tr>
@@ -47,9 +47,9 @@ export default async function CustomerOrder({ params }: { params: Promise<{ numb
       </table>
       <div className="text-sm text-right space-y-0.5 mb-8">
         <div>Port HT : {eur(o.shipping_ht)}</div>
-        <div>Total HT : <strong>{eur(o.total_ht)}</strong></div>
+        <div>Total HT : <strong className="font-normal">{eur(o.total_ht)}</strong></div>
         <div className="text-gray-600">{VAT_MENTIONS[o.vat_regime as VatRegime]} : {eur(o.vat_amount)}</div>
-        <div className="text-base">Total TTC : <strong>{eur(o.total_ttc)}</strong></div>
+        <div className="text-base">Total TTC : <strong className="font-normal">{eur(o.total_ttc)}</strong></div>
         {o.payment_method === "net30" && <div className="text-gray-500">Règlement par virement, échéance le {fmtDate(o.due_date)}</div>}
       </div>
       <div className="text-sm"><div className="text-gray-500">Livraison</div>{a.company}{a.contact && ` — ${a.contact}`}<br />{a.line1}{a.line2 && `, ${a.line2}`}<br />{a.postal_code} {a.city}</div>

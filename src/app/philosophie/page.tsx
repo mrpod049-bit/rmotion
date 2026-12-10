@@ -24,7 +24,7 @@ export default async function PhilosophiePage() {
       <section className="bg-rm-blue text-white">
         <div className="max-w-3xl mx-auto px-6 py-24">
           <p className="text-sm uppercase tracking-widest text-rm-on-dark mb-4">{t.eyebrow}</p>
-          <h1 className="text-4xl font-semibold leading-tight">{t.h1}</h1>
+          <h1 className="text-4xl font-normal leading-tight">{t.h1}</h1>
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export default async function PhilosophiePage() {
 
         {/* Accompagnement */}
         <div className="mt-16">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">{t.supportHeading}</h2>
+          <h2 className="text-2xl font-normal mb-6 text-rm-blue">{t.supportHeading}</h2>
           <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
             {t.support.map((p, i) => (
               <p key={i}>{p}</p>
@@ -64,7 +64,7 @@ export default async function PhilosophiePage() {
 
         {/* SAV et garantie */}
         <div className="mt-16">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">{t.warrantyHeading}</h2>
+          <h2 className="text-2xl font-normal mb-6 text-rm-blue">{t.warrantyHeading}</h2>
           <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
             {t.warranty.map((p, i) => (
               <p key={i}>{p}</p>

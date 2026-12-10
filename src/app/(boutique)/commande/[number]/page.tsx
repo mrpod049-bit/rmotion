@@ -28,19 +28,19 @@ export default async function OrderReturnPage({ params, searchParams }: {
       {ok ? (
         <>
           <div className="text-5xl mb-4">✓</div>
-          <h1 className="text-2xl font-semibold mb-2">Merci, commande {o.number} confirmée</h1>
+          <h1 className="text-2xl font-normal mb-2 text-rm-blue">Merci, commande {o.number} confirmée</h1>
           <p className="text-gray-600 mb-6">
             {o.payment_method === "net30" ? "Règlement à réception de facture." : "Paiement reçu."} Un email de confirmation vous a été envoyé. Nous préparons votre colis.
           </p>
         </>
       ) : o.status === "pending_payment" && o.payment_status === "processing" ? (
         <>
-          <h1 className="text-2xl font-semibold mb-2">Commande {o.number} enregistrée</h1>
+          <h1 className="text-2xl font-normal mb-2 text-rm-blue">Commande {o.number} enregistrée</h1>
           <p className="text-gray-600 mb-6">Votre prélèvement SEPA est en cours de traitement (quelques jours ouvrés). Le stock vous est réservé ; vous serez prévenu par email dès confirmation.</p>
         </>
       ) : o.status === "pending_payment" ? (
         <>
-          <h1 className="text-2xl font-semibold mb-2">Paiement {sp.paiement === "ok" ? "en cours de confirmation" : "non finalisé"}</h1>
+          <h1 className="text-2xl font-normal mb-2 text-rm-blue">Paiement {sp.paiement === "ok" ? "en cours de confirmation" : "non finalisé"}</h1>
           <p className="text-gray-600 mb-6">
             {sp.paiement === "ok"
               ? "Nous attendons la confirmation de votre banque, cela prend généralement quelques secondes. Rafraîchissez la page."
@@ -55,7 +55,7 @@ export default async function OrderReturnPage({ params, searchParams }: {
         </>
       ) : (
         <>
-          <h1 className="text-2xl font-semibold mb-2">Commande {o.number} annulée</h1>
+          <h1 className="text-2xl font-normal mb-2 text-rm-blue">Commande {o.number} annulée</h1>
           <p className="text-gray-600 mb-6">Le délai de paiement a expiré ou la commande a été annulée. <Link href="/panier" className="underline">Retour au panier</Link></p>
         </>
       )}

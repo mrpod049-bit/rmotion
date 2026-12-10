@@ -42,7 +42,7 @@ export default async function ArticlesPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-semibold mb-2">{t.articles.title}</h1>
+      <h1 className="text-3xl font-normal mb-2 text-rm-blue">{t.articles.title}</h1>
       <p className="text-gray-500 mb-14">{t.articles.subtitle}</p>
 
       <div className="divide-y divide-gray-200">
@@ -50,7 +50,7 @@ export default async function ArticlesPage() {
           <Link key={a.id} href={L(`/articles/${a.slug}`)} className="group py-8 flex justify-between items-start gap-8 block hover:no-underline">
             <div>
               <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">{translateCategory(a.category, locale)}</p>
-              <h2 className="text-lg font-medium text-gray-900 group-hover:underline mb-2">{a.title}</h2>
+              <h2 className="text-lg font-normal group-hover:underline mb-2 text-rm-blue">{a.title}</h2>
               <p className="text-gray-500 text-sm">{a.excerpt}</p>
             </div>
             <span className="text-sm text-gray-400 whitespace-nowrap mt-1">

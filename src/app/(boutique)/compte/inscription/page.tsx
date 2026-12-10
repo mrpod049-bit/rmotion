@@ -9,7 +9,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   return (
     <div className="max-w-xl mx-auto px-6 py-14">
-      <h1 className="text-2xl font-semibold mb-2">Ouvrir un compte professionnel</h1>
+      <h1 className="text-2xl font-normal mb-2 text-rm-blue">Ouvrir un compte professionnel</h1>
       <p className="text-gray-500 text-sm mb-6">Boutique réservée aux entreprises. Chaque demande est vérifiée par notre équipe (généralement sous 24 h ouvrées).</p>
       {sp.ok ? (
         <div className="rounded border border-green-200 bg-green-50 px-4 py-4 text-green-800">

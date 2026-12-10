@@ -9,7 +9,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   return (
     <div className="max-w-md mx-auto px-6 py-16">
-      <h1 className="text-2xl font-semibold mb-2">Espace professionnel</h1>
+      <h1 className="text-2xl font-normal mb-2 text-rm-blue">Espace professionnel</h1>
       <p className="text-gray-500 mb-6 text-sm">Pas de mot de passe : saisissez votre email, nous vous envoyons un lien de connexion sécurisé.</p>
       {sp.err && <p className="mb-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{sp.err}</p>}
       {sp.envoye ? (

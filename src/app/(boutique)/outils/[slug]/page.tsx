@@ -40,7 +40,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
       </nav>
       {added && (
         <div className="mb-6 flex flex-wrap items-center gap-3 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-          {added.sku} ajouté au panier. <Link href="/panier" className="font-medium underline">Voir le panier</Link>
+          {added.sku} ajouté au panier. <Link href="/panier" className="font-normal underline">Voir le panier</Link>
         </div>
       )}
       {sp.err && <div className="mb-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</div>}
@@ -52,7 +52,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
         </div>
         <div>
           {p.brand && <div className="text-sm text-gray-500">{p.brand}</div>}
-          <h1 className="text-3xl font-semibold mb-3">{p.name}</h1>
+          <h1 className="text-3xl font-normal mb-3 text-rm-blue">{p.name}</h1>
           {p.description && <p className="text-gray-700 whitespace-pre-line mb-4">{p.description}</p>}
           {p.specs.length > 0 && (
             <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
@@ -65,10 +65,10 @@ export default async function ToolProductPage({ params, searchParams }: { params
         </div>
       </div>
 
-      <h2 className="text-lg font-semibold mb-3">Références disponibles</h2>
+      <h2 className="text-lg font-normal mb-3 text-rm-blue">Références disponibles</h2>
       <div className="overflow-x-auto rounded-lg border border-gray-200">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="bg-gray-50 text-left text-gray-500 [&_th]:font-normal">
             <tr>
               <th className="px-3 py-2">Référence</th><th className="px-3 py-2">Désignation ISO</th><th className="px-3 py-2">Nuance</th>
               <th className="px-3 py-2">Matières</th>
@@ -87,13 +87,13 @@ export default async function ToolProductPage({ params, searchParams }: { params
                   <td className="px-3 py-2">{v.grade || "—"}</td>
                   <td className="px-3 py-2">
                     <div className="flex gap-0.5">{(v.material_groups || "").split("").filter(Boolean).map((g) => (
-                      <span key={g} title={MATERIAL_GROUPS[g]?.label} className={`rounded px-1 text-[10px] font-bold text-white ${MATERIAL_GROUPS[g]?.color ?? "bg-gray-400"}`}>{g}</span>
+                      <span key={g} title={MATERIAL_GROUPS[g]?.label} className={`rounded px-1 text-[10px] font-normal text-white ${MATERIAL_GROUPS[g]?.color ?? "bg-gray-400"}`}>{g}</span>
                     ))}</div>
                   </td>
                   {attrKeys.map((k) => <td key={k} className="px-3 py-2">{v.attributes?.[k] ?? "—"}</td>)}
                   <td className="px-3 py-2">{v.pack_qty > 1 ? `boîte de ${v.pack_qty}` : "unité"}</td>
                   <td className="px-3 py-2 whitespace-nowrap">
-                    <strong>{eur(price)}</strong>
+                    <strong className="font-normal">{eur(price)}</strong>
                     {discount > 0 && <div className="text-xs text-gray-400 line-through">{eur(v.price_ht)}</div>}
                     {v.pack_qty > 1 && <div className="text-xs text-gray-400">{eur(price / v.pack_qty)} / pièce</div>}
                   </td>
@@ -119,7 +119,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
 
       {compatible.length > 0 && (
         <div className="mt-10">
-          <h2 className="text-lg font-semibold mb-3">Produits compatibles</h2>
+          <h2 className="text-lg font-normal mb-3 text-rm-blue">Produits compatibles</h2>
           <div className="flex flex-wrap gap-3">
             {compatible.map((c) => <Link key={c.id} href={`/outils/${c.slug}`} className="rounded border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50">{c.name}</Link>)}
           </div>

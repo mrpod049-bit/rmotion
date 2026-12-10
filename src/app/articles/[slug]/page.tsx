@@ -104,7 +104,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ]}
       />
       <p className="text-xs text-gray-400 uppercase tracking-wider mb-3">{translateCategory(article.category, locale)}</p>
-      <h1 className="text-3xl font-semibold mb-4">{article.title}</h1>
+      <h1 className="text-3xl font-normal mb-4 text-rm-blue">{article.title}</h1>
       {article.published_at && (
         <p className="text-gray-400 text-sm mb-10">
           {new Date(article.published_at).toLocaleDateString(dateLocale(locale), { day: "numeric", month: "long", year: "numeric" })}
@@ -112,7 +112,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
       {article.content ? (
         <div
-          className="prose prose-gray max-w-none prose-headings:font-semibold prose-img:rounded-lg prose-img:w-full"
+          className="prose prose-gray max-w-none prose-headings:font-normal prose-img:rounded-lg prose-img:w-full prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
       ) : (

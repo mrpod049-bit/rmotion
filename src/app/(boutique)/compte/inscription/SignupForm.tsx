@@ -7,7 +7,7 @@ const COUNTRIES: [string, string][] = [
   ["NL", "Pays-Bas"], ["PT", "Portugal"], ["AT", "Autriche"], ["IE", "Irlande"], ["CH", "Suisse"], ["MC", "Monaco"],
 ];
 const inp = "w-full rounded border border-gray-300 px-3 py-2 text-sm";
-const lbl = "block text-xs font-medium text-gray-500 mb-1";
+const lbl = "block text-xs font-normal text-gray-500 mb-1";
 
 export default function SignupForm({ action }: { action: (fd: FormData) => Promise<void> }) {
   const [country, setCountry] = useState("FR");
