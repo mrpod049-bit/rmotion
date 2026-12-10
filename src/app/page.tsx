@@ -3,7 +3,7 @@ import Image from "next/image";
 import FicheTechniqueButton from "@/components/FicheTechniqueButton";
 import HomeProductCard from "@/components/home/HomeProductCard";
 import ShopSignup from "@/components/home/ShopSignup";
-import HeroShowcase, { type HeroSlide } from "@/components/home/HeroShowcase";
+import HeroShowcase, { HeroPrice, HeroRotation, type HeroSlide } from "@/components/home/HeroShowcase";
 import {
   BoxIcon,
   CheckIcon,
@@ -61,17 +61,22 @@ export default async function HomePage() {
     <div className="rm-home font-body text-rm-ink">
       {/* 1. Hero */}
       <section className="bg-rm-navy text-white">
+        <HeroRotation slides={heroSlides}>
         <div className={`${container} pt-12 pb-20 sm:pt-[72px] sm:pb-[88px] flex flex-wrap gap-12 items-center`}>
           <div className="flex-[1_1_460px] min-w-0 flex flex-col gap-6">
             <h1 className="font-display font-bold text-[length:clamp(40px,4.6vw,64px)] leading-[1.04]">{t.hero.title}</h1>
             <p className="text-lg leading-[1.6] text-rm-on-dark max-w-[540px]">{t.hero.subtitle}</p>
-            {minPrice && (
-              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[15px] text-rm-on-dark">{t.hero.priceFrom}</span>
-                <span className="font-display font-bold text-[40px] leading-none">
-                  {minPrice}{"\u00a0"}{t.priceSuffix}
-                </span>
-              </p>
+            {heroSlides.length > 0 ? (
+              <HeroPrice label={t.hero.priceFrom} suffix={t.priceSuffix} />
+            ) : (
+              minPrice && (
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-[15px] text-rm-on-dark">{t.hero.priceFrom}</span>
+                  <span className="font-display font-bold text-[40px] leading-none">
+                    {minPrice}{"\u00a0"}{t.priceSuffix}
+                  </span>
+                </p>
+              )
             )}
             <div className="flex flex-wrap gap-3">
               <a href="#machines" className={btnLight}>
@@ -95,7 +100,6 @@ export default async function HomePage() {
           <div className="flex-[1_1_520px] min-w-0 relative">
             {heroSlides.length > 0 ? (
               <HeroShowcase
-                slides={heroSlides}
                 videos={HERO_VIDEOS}
                 labels={{
                   priceFrom: t.priceFrom,
@@ -125,6 +129,7 @@ export default async function HomePage() {
             )}
           </div>
         </div>
+        </HeroRotation>
       </section>
 
       {/* 2. Bandeau de garanties */}

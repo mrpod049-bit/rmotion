@@ -1,14 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  createContext,
+  use,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { PauseIcon, PlayIcon } from "./ui";
 import { HERO_MIN_SLIDE_SECONDS } from "@/lib/site-info";
 
 export type HeroSlide = { video: string; href: string; name: string; category: string; price: string };
 
+// État partagé du hero : la machine affichée pilote à la fois la vidéo, le cartouche
+// et le prix sous le titre (colonne texte).
+type Rotation = { slides: HeroSlide[]; step: number; setStep: Dispatch<SetStateAction<number>> };
+const RotationContext = createContext<Rotation | null>(null);
+
+export function HeroRotation({ slides, children }: { slides: HeroSlide[]; children: ReactNode }) {
+  const [step, setStep] = useState(0); // lectures terminées ; machine affichée = step % slides.length
+  return <RotationContext value={{ slides, step, setStep }}>{children}</RotationContext>;
+}
+
+function useRotation(): Rotation {
+  const rotation = use(RotationContext);
+  if (!rotation) throw new Error("HeroShowcase / HeroPrice doivent être dans <HeroRotation>.");
+  return rotation;
+}
+
+// Prix « À partir de … HT » sous le titre, synchronisé avec la machine affichée.
+export function HeroPrice({ label, suffix }: { label: string; suffix: string }) {
+  const { slides, step } = useRotation();
+  const slide = slides[step % slides.length];
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span className="text-[15px] text-rm-on-dark">{label}</span>
+      <span
+        key={step}
+        className="font-display font-bold text-[40px] leading-none motion-safe:animate-[rm-fade-in_.4s_ease-out]"
+      >
+        {slide.price}
+        {"\u00a0"}
+        {suffix}
+      </span>
+    </p>
+  );
+}
+
 type Props = {
-  slides: HeroSlide[];
   videos: Record<string, { src: string; poster: string }>;
   labels: { priceFrom: string; priceSuffix: string; pause: string; play: string };
 };
@@ -23,14 +67,14 @@ function subscribeReducedMotion(onChange: () => void) {
 // Visuel du hero : vidéo de démonstration + cartouche (machine et prix) qui passent
 // d'une machine à l'autre à la fin de chaque lecture. Lecture coupée si l'utilisateur
 // préfère réduire les animations (bouton lecture disponible) ou si le hero sort de l'écran.
-export default function HeroShowcase({ slides, videos, labels }: Props) {
+export default function HeroShowcase({ videos, labels }: Props) {
+  const { slides, step, setStep } = useRotation();
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     () => window.matchMedia(REDUCED_MOTION).matches,
     () => true,
   );
   const [choice, setChoice] = useState<boolean | null>(null); // choix explicite via le bouton
-  const [step, setStep] = useState(0); // lectures terminées ; machine affichée = step % slides.length
   const [inView, setInView] = useState(true);
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
