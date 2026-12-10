@@ -22,7 +22,7 @@ export default async function CartPage() {
       ) : (
         <>
           <form action={updateCart}>
-            <div className="overflow-x-auto rounded-lg border border-gray-200">
+            <div className="overflow-x-auto border border-gray-200">
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 text-left text-gray-500 [&_th]:font-normal"><tr><th className="px-3 py-2">Article</th><th className="px-3 py-2">PU HT</th><th className="px-3 py-2">Quantité</th><th className="px-3 py-2 text-right">Total HT</th><th /></tr></thead>
                 <tbody className="divide-y divide-gray-100">
@@ -35,7 +35,7 @@ export default async function CartPage() {
                         {l.sellable && l.qty > l.available && <div className="text-xs text-red-600">Stock disponible : {l.available}. Ajustez la quantité.</div>}
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap">{eur(l.unit_price_ht)}{l.discount_pct > 0 && <div className="text-xs text-gray-400 line-through">{eur(l.list_price_ht)}</div>}</td>
-                      <td className="px-3 py-2"><input name={`qty_${l.variant_id}`} type="number" min="0" defaultValue={l.qty} className="w-20 rounded border border-gray-300 px-2 py-1" /></td>
+                      <td className="px-3 py-2"><input name={`qty_${l.variant_id}`} type="number" min="0" defaultValue={l.qty} className="w-20 border border-gray-300 px-2 py-1" /></td>
                       <td className="px-3 py-2 text-right whitespace-nowrap">{eur(l.line_total_ht)}</td>
                       <td className="px-3 py-2 text-right"><button formAction={removeFromCart} name="variant_id" value={l.variant_id} className="text-xs text-red-600">Retirer</button></td>
                     </tr>
@@ -54,7 +54,7 @@ export default async function CartPage() {
             <p className="text-xs text-gray-500">Frais de port et TVA calculés à l&apos;étape suivante selon l&apos;adresse de livraison.{settings.free_shipping_ht > 0 && ` Port offert en France dès ${eur(settings.free_shipping_ht)} HT.`}</p>
             {belowMin && <p className="text-red-600">Minimum de commande : {eur(settings.min_order_ht)} HT.</p>}
             {user.status !== "approved" ? (
-              <p className="rounded border border-amber-200 bg-amber-50 p-3 text-amber-800">Votre compte doit être validé avant de pouvoir commander.</p>
+              <p className="border border-amber-200 bg-amber-50 p-3 text-amber-800">Votre compte doit être validé avant de pouvoir commander.</p>
             ) : problems.length > 0 || belowMin ? (
               <button disabled className="w-full bg-gray-300 py-2.5 text-white">Commander</button>
             ) : (

@@ -9,7 +9,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative h-96 flex items-center justify-center overflow-hidden rounded-lg bg-white">
+      <div className="relative h-96 flex items-center justify-center overflow-hidden bg-white">
         <Image
           src={images[i]}
           alt={`${alt} — vue ${i + 1}`}
@@ -25,7 +25,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
               type="button"
               onClick={() => go(-1)}
               aria-label="Image précédente"
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 border border-gray-200 text-gray-700 hover:bg-white hover:text-gray-900 shadow-sm transition-colors"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 border border-gray-200 text-gray-700 hover:bg-white hover:text-gray-900 shadow-sm transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
             </button>
@@ -33,7 +33,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
               type="button"
               onClick={() => go(1)}
               aria-label="Image suivante"
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 border border-gray-200 text-gray-700 hover:bg-white hover:text-gray-900 shadow-sm transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 border border-gray-200 text-gray-700 hover:bg-white hover:text-gray-900 shadow-sm transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
             </button>

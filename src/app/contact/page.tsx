@@ -58,7 +58,7 @@ export default function ContactPage() {
                 type={f.name === "email" ? "email" : "text"} name={f.name}
                 value={form[f.name as keyof typeof form]} onChange={handleChange}
                 required={f.required}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
               />
             </div>
           ))}
@@ -67,14 +67,14 @@ export default function ContactPage() {
           <label className="block text-sm font-normal text-gray-700 mb-1">{t.subject}</label>
           <input
             type="text" name="sujet" value={form.sujet} onChange={handleChange}
-            className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+            className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
         </div>
         <div>
           <label className="block text-sm font-normal text-gray-700 mb-1">{t.message}</label>
           <textarea
             name="message" required rows={5} value={form.message} onChange={handleChange}
-            className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+            className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
         </div>
         <Turnstile onToken={setCaptchaToken} locale={locale} />

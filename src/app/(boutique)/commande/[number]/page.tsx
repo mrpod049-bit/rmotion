@@ -24,7 +24,7 @@ export default async function OrderReturnPage({ params, searchParams }: {
   const ok = o.status !== "pending_payment" && o.status !== "cancelled";
   return (
     <div className="max-w-xl mx-auto px-6 py-16 text-center">
-      {sp.err && <p className="mb-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</p>}
+      {sp.err && <p className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</p>}
       {ok ? (
         <>
           <div className="text-5xl mb-4">✓</div>

@@ -63,7 +63,7 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
           {mat && <p className="mt-1 text-xs text-gray-500">{MATERIAL_GROUPS[mat]?.label}</p>}
         </div>
         {!user && (
-          <div className="rounded-lg border border-gray-200 p-3 text-xs text-gray-600">
+          <div className="border border-gray-200 p-3 text-xs text-gray-600">
             Boutique réservée aux professionnels. <Link href="/compte/inscription" className="underline">Ouvrir un compte</Link> pour commander et bénéficier de vos conditions.
           </div>
         )}
@@ -78,7 +78,7 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
-              <Link key={p.id} href={`/outils/${p.slug}`} className="group rounded-lg border border-gray-200 p-4 hover:shadow-sm">
+              <Link key={p.id} href={`/outils/${p.slug}`} className="group border border-gray-200 p-4 hover:shadow-sm">
                 <div className="relative mb-3 aspect-square bg-white">
                   {p.images[0] ? (
                     <Image src={p.images[0]} alt={p.name} fill sizes="(max-width:768px) 100vw, 300px" className="object-contain" />

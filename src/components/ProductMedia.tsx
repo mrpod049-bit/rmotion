@@ -33,7 +33,7 @@ export default function ProductMedia({
   const photos = images.length ? (
     <ProductGallery images={images} alt={alt} />
   ) : (
-    <div className="h-96 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 text-sm uppercase tracking-wider">
+    <div className="h-96 bg-gray-100 flex items-center justify-center text-gray-400 text-sm uppercase tracking-wider">
       {category}
     </div>
   );

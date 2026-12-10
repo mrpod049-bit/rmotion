@@ -8,7 +8,7 @@ import { addColleague, deleteAddress, doLogout, saveAddress } from "./actions";
 
 export const metadata: Metadata = { title: "Mon compte", robots: { index: false } };
 
-const inp = "w-full rounded border border-gray-300 px-2 py-1.5 text-sm";
+const inp = "w-full border border-gray-300 px-2 py-1.5 text-sm";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
@@ -31,19 +31,19 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
         <form action={doLogout}><button className="text-sm underline">Se déconnecter</button></form>
       </div>
-      {sp.err && <p className="mb-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{sp.err}</p>}
-      {sp.ok && <p className="mb-4 rounded border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">{sp.ok}</p>}
-      {user.status === "pending" && <p className="mb-6 rounded border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Votre compte est en cours de validation par notre équipe. Vous recevrez un email dès son ouverture.</p>}
-      {(user.status === "suspended" || user.status === "rejected") && <p className="mb-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Votre compte ne permet pas de commander actuellement. Contactez-nous : contact@rmotion.fr</p>}
+      {sp.err && <p className="mb-4 border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{sp.err}</p>}
+      {sp.ok && <p className="mb-4 border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">{sp.ok}</p>}
+      {user.status === "pending" && <p className="mb-6 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Votre compte est en cours de validation par notre équipe. Vous recevrez un email dès son ouverture.</p>}
+      {(user.status === "suspended" || user.status === "rejected") && <p className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Votre compte ne permet pas de commander actuellement. Contactez-nous : contact@rmotion.fr</p>}
 
       <div className="mb-8 grid gap-3 sm:grid-cols-3 text-sm">
-        <div className="rounded-lg border border-gray-200 p-4"><div className="text-gray-500">Conditions</div><div className="font-normal">{user.discount_pct > 0 ? `Remise ${user.discount_pct} %` : "Tarif catalogue"}</div></div>
-        <div className="rounded-lg border border-gray-200 p-4"><div className="text-gray-500">Règlement</div><div className="font-normal">{user.payment_terms === "net30" ? "Virement à 30 jours" : "Carte ou prélèvement SEPA"}</div></div>
-        {user.payment_terms === "net30" && <div className="rounded-lg border border-gray-200 p-4"><div className="text-gray-500">Encours</div><div className="font-normal">{eur(out)}{user.credit_limit != null && <span className="text-gray-400"> / {eur(user.credit_limit)}</span>}</div></div>}
+        <div className="border border-gray-200 p-4"><div className="text-gray-500">Conditions</div><div className="font-normal">{user.discount_pct > 0 ? `Remise ${user.discount_pct} %` : "Tarif catalogue"}</div></div>
+        <div className="border border-gray-200 p-4"><div className="text-gray-500">Règlement</div><div className="font-normal">{user.payment_terms === "net30" ? "Virement à 30 jours" : "Carte ou prélèvement SEPA"}</div></div>
+        {user.payment_terms === "net30" && <div className="border border-gray-200 p-4"><div className="text-gray-500">Encours</div><div className="font-normal">{eur(out)}{user.credit_limit != null && <span className="text-gray-400"> / {eur(user.credit_limit)}</span>}</div></div>}
       </div>
 
       <h2 className="text-lg font-normal mb-3 text-rm-blue">Mes commandes</h2>
-      <div className="overflow-x-auto rounded-lg border border-gray-200 mb-10">
+      <div className="overflow-x-auto border border-gray-200 mb-10">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-left text-gray-500 [&_th]:font-normal"><tr><th className="px-3 py-2">N°</th><th className="px-3 py-2">Date</th><th className="px-3 py-2">Votre réf.</th><th className="px-3 py-2">Statut</th><th className="px-3 py-2">Total HT</th></tr></thead>
           <tbody className="divide-y divide-gray-100">
@@ -66,14 +66,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <h2 className="text-lg font-normal mb-3 text-rm-blue">Adresses</h2>
           <ul className="space-y-2 text-sm mb-4">
             {addresses.rows.map((a) => (
-              <li key={a.id} className="flex justify-between gap-2 rounded border border-gray-200 p-2">
+              <li key={a.id} className="flex justify-between gap-2 border border-gray-200 p-2">
                 <span><span className="text-xs text-gray-400">{a.kind === "billing" ? "Facturation" : "Livraison"}{a.is_default && " · par défaut"}</span><br />
                   {a.company}{a.contact && ` — ${a.contact}`}<br />{a.line1}{a.line2 && `, ${a.line2}`}, {a.postal_code} {a.city} {a.country !== "FR" && (COUNTRY_NAMES[a.country] ?? a.country)}</span>
                 <form action={deleteAddress}><input type="hidden" name="id" value={a.id} /><button className="text-xs text-red-600">Suppr.</button></form>
               </li>
             ))}
           </ul>
-          <details className="rounded border border-gray-200 p-3">
+          <details className="border border-gray-200 p-3">
             <summary className="cursor-pointer text-sm font-normal">+ Ajouter une adresse</summary>
             <form action={saveAddress} className="mt-3 grid grid-cols-2 gap-2">
               <select name="kind" className={inp}><option value="shipping">Livraison</option><option value="billing">Facturation</option></select>

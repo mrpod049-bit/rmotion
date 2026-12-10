@@ -39,7 +39,7 @@ export default async function PhilosophiePage() {
                 <img
                   src="/philosophie-projet.jpg"
                   alt={t.eyebrow}
-                  className="w-full rounded-lg mt-8"
+                  className="w-full mt-8"
                 />
               )}
             </div>
@@ -58,7 +58,7 @@ export default async function PhilosophiePage() {
           <img
             src="/philosophie-accompagnement.jpg"
             alt={t.supportHeading}
-            className="w-full rounded-lg mt-8"
+            className="w-full mt-8"
           />
         </div>
 
@@ -74,7 +74,7 @@ export default async function PhilosophiePage() {
           <img
             src="/philosophie-maintenance.jpg"
             alt={t.warrantyHeading}
-            className="w-full rounded-lg mt-8"
+            className="w-full mt-8"
           />
         </div>
       </section>

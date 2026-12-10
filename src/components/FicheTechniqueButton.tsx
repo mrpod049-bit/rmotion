@@ -135,7 +135,7 @@ export default function FicheTechniqueButton({
       {open && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={t.title}>
           <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-          <div className="relative bg-white text-gray-900 text-left rounded-xl shadow-xl max-w-md w-full p-8">
+          <div className="relative bg-white text-gray-900 text-left shadow-xl max-w-md w-full p-8">
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -162,7 +162,7 @@ export default function FicheTechniqueButton({
                     <select
                       value={pickedSlug} onChange={(e) => setPickedSlug(e.target.value)}
                       aria-label={t.machine} required
-                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400"
+                      className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400"
                     >
                       <option value="">{t.machinePlaceholder}</option>
                       {machines!.map((m) => (
@@ -173,12 +173,12 @@ export default function FicheTechniqueButton({
                   <input
                     type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.email} aria-label={t.email} required
-                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
                   />
                   <input
                     type="text" value={nom} onChange={(e) => setNom(e.target.value)}
                     placeholder={t.nom} aria-label={t.nom}
-                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
                   />
                   <Turnstile onToken={setCaptchaToken} locale={locale} />
                   {error && <p className="text-red-500 text-sm">{error}</p>}

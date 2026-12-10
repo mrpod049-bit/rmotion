@@ -39,14 +39,14 @@ export default async function ToolProductPage({ params, searchParams }: { params
         {p.category_slug && <> / <Link href={`/outils?cat=${p.category_slug}`} className="hover:underline">{p.category_name}</Link></>}
       </nav>
       {added && (
-        <div className="mb-6 flex flex-wrap items-center gap-3 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+        <div className="mb-6 flex flex-wrap items-center gap-3 border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
           {added.sku} ajouté au panier. <Link href="/panier" className="font-normal underline">Voir le panier</Link>
         </div>
       )}
-      {sp.err && <div className="mb-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</div>}
+      {sp.err && <div className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</div>}
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] mb-10">
-        <div className="relative aspect-square rounded-lg border border-gray-200 bg-white">
+        <div className="relative aspect-square border border-gray-200 bg-white">
           {p.images[0] ? <Image src={p.images[0]} alt={p.name} fill sizes="(max-width:768px) 100vw, 400px" className="object-contain p-4" priority />
             : <div className="flex h-full items-center justify-center text-gray-300">Pas d&apos;image</div>}
         </div>
@@ -66,7 +66,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
       </div>
 
       <h2 className="text-lg font-normal mb-3 text-rm-blue">Références disponibles</h2>
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto border border-gray-200">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-left text-gray-500 [&_th]:font-normal">
             <tr>
@@ -87,7 +87,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
                   <td className="px-3 py-2">{v.grade || "—"}</td>
                   <td className="px-3 py-2">
                     <div className="flex gap-0.5">{(v.material_groups || "").split("").filter(Boolean).map((g) => (
-                      <span key={g} title={MATERIAL_GROUPS[g]?.label} className={`rounded px-1 text-[10px] font-normal text-white ${MATERIAL_GROUPS[g]?.color ?? "bg-gray-400"}`}>{g}</span>
+                      <span key={g} title={MATERIAL_GROUPS[g]?.label} className={`px-1 text-[10px] font-normal text-white ${MATERIAL_GROUPS[g]?.color ?? "bg-gray-400"}`}>{g}</span>
                     ))}</div>
                   </td>
                   {attrKeys.map((k) => <td key={k} className="px-3 py-2">{v.attributes?.[k] ?? "—"}</td>)}
@@ -105,7 +105,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
                       <form action={addToCart} className="flex gap-1">
                         <input type="hidden" name="variant_id" value={v.id} />
                         <input type="hidden" name="back" value={`/outils/${p.slug}`} />
-                        <input name="qty" type="number" min="1" max={a} defaultValue={1} className="w-16 rounded border border-gray-300 px-2 py-1" />
+                        <input name="qty" type="number" min="1" max={a} defaultValue={1} className="w-16 border border-gray-300 px-2 py-1" />
                         <button className="bg-rm-blue px-3 py-1 text-white hover:bg-rm-blue/85">Ajouter</button>
                       </form>
                     )}

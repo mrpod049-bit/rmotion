@@ -220,7 +220,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
           {/* Cartouche service (garantie, disponibilité, SAV) sous le carrousel.
               Les trois intitulés côte à côte sur desktop ; empilés sur petit écran.
               Sur desktop, débord dans la gouttière (lg:-mr-12) pour un cartouche plus large. */}
-          <div className="mt-6 lg:-mr-12 grid grid-cols-1 sm:grid-cols-3 border border-gray-200 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-gray-200 text-sm">
+          <div className="mt-6 lg:-mr-12 grid grid-cols-1 sm:grid-cols-3 border border-gray-200 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 text-sm">
             <div className="flex items-start gap-3 px-4 py-3">
               <svg className="w-5 h-5 shrink-0 mt-0.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -275,7 +275,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
           {/* Caractéristiques */}
           <div>
             <h2 className="text-sm font-normal uppercase tracking-wider mb-4 text-rm-blue">{t.specs}</h2>
-            <dl className="border border-gray-200 rounded-lg divide-y divide-gray-200">
+            <dl className="border border-gray-200 divide-y divide-gray-200">
               {specEntries.map(([key, val], i) => (
                 <div key={`${key}-${i}`} className="grid grid-cols-2 px-4 py-3 text-sm">
                   <dt className="text-gray-500 first-letter:uppercase">{key.replace(/_/g, " ")}</dt>
@@ -296,13 +296,13 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
             <div className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-x-12 xl:gap-x-16">
               <DescriptionToc items={toc} title={t.summary} />
               <div
-                className="prose prose-gray max-w-none prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
+                className="prose [&_*]:rounded-none! prose-gray max-w-none prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
                 dangerouslySetInnerHTML={{ __html: descriptionHtmlWrapped }}
               />
             </div>
           ) : (
             <div
-              className="prose prose-gray max-w-3xl prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:rounded-lg prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
+              className="prose [&_*]:rounded-none! prose-gray max-w-3xl prose-headings:font-normal prose-headings:scroll-mt-28 prose-img:w-full prose-p:leading-relaxed prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
               dangerouslySetInnerHTML={{ __html: descriptionHtmlWrapped }}
             />
           )}

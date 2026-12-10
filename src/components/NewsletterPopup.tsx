@@ -136,7 +136,7 @@ export default function NewsletterPopup() {
       aria-label={t.title}
     >
       <div className="absolute inset-0 bg-black/50" onClick={dismiss} />
-      <div className="relative bg-white rounded-xl shadow-xl max-w-md w-full p-8">
+      <div className="relative bg-white shadow-xl max-w-md w-full p-8">
         <button
           type="button"
           onClick={dismiss}
@@ -166,7 +166,7 @@ export default function NewsletterPopup() {
                 placeholder={t.emailPlaceholder}
                 aria-label={t.emailPlaceholder}
                 required
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
               />
               <label className="flex items-start gap-2 text-xs text-gray-500">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />

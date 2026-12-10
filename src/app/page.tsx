@@ -112,11 +112,11 @@ export default async function HomePage() {
             ) : (
               <>
                 {/* Repli si aucune machine du cartouche n'est publiée : cadre neutre + machine la moins chère. */}
-                <div className="rm-grid-dark aspect-[4/3] rounded-[10px] border border-white/15" />
+                <div className="rm-grid-dark aspect-[4/3] border border-white/15" />
                 {cheapest && minPrice && (
                   <Link
                     href={L(`/products/${cheapest.slug}`)}
-                    className="absolute left-5 -bottom-[26px] rounded-lg bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
+                    className="absolute left-5 -bottom-[26px] bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
                   >
                     <span className="block text-xs text-rm-muted">
                       {cheapest.name} · {cheapest.category}
@@ -140,7 +140,7 @@ export default async function HomePage() {
             const Icon = [ShieldIcon, BoxIcon, PhoneIcon][i] ?? ShieldIcon;
             return (
               <div key={item.title} className="flex gap-3.5 items-start">
-                <div className="flex-none size-11 rounded-lg bg-rm-blue flex items-center justify-center text-white">
+                <div className="flex-none size-11 bg-rm-blue flex items-center justify-center text-white">
                   <Icon />
                 </div>
                 <div>
@@ -189,7 +189,7 @@ export default async function HomePage() {
           <div className="max-w-[720px]">
             <h2 className={`${h2Class} text-rm-blue`}>{t.why.title}</h2>
           </div>
-          <div className="mt-10 rounded-[10px] bg-rm-blue px-6 py-8 sm:px-10 sm:py-9">
+          <div className="mt-10 bg-rm-blue px-6 py-8 sm:px-10 sm:py-9">
             <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-10 gap-y-5">
               {why.map((item) => (
                 <li key={item} className="flex gap-3 text-base leading-normal text-rm-on-dark-strong">
@@ -218,13 +218,13 @@ export default async function HomePage() {
             </Link>
           </div>
           {founder && (
-            <div className="flex-[1_1_380px] min-w-0 flex flex-wrap gap-6 items-center rounded-[10px] border border-white/15 bg-white/5 p-7">
+            <div className="flex-[1_1_380px] min-w-0 flex flex-wrap gap-6 items-center border border-white/15 bg-white/5 p-7">
               <Image
                 src={founder.photo}
                 alt={founder.name}
                 width={120}
                 height={150}
-                className="flex-none w-[120px] h-[150px] rounded-lg object-cover"
+                className="flex-none w-[120px] h-[150px] object-cover"
               />
               <div className="flex-[1_1_200px] min-w-0">
                 <p className="font-display font-normal text-[22px]">{founder.name}</p>
@@ -239,7 +239,7 @@ export default async function HomePage() {
       {/* 7. Sur mesure */}
       <section className="bg-white py-[72px]">
         <div className={container}>
-          <div className="rounded-xl border border-rm-line p-6 sm:p-10 flex flex-wrap gap-6 items-center justify-between">
+          <div className="border border-rm-line p-6 sm:p-10 flex flex-wrap gap-6 items-center justify-between">
             <div className="flex-[1_1_520px] min-w-0">
               <h2 className="font-display font-normal text-[28px] sm:text-[32px] leading-[1.15] text-rm-blue">{t.custom.title}</h2>
               <p className="mt-2.5 text-base leading-[1.6]">{t.custom.text}</p>
@@ -264,7 +264,7 @@ export default async function HomePage() {
             </div>
             <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-3">
               {faq.map((item) => (
-                <details key={item.q} className="rm-faq group rounded-lg border border-rm-line bg-white px-[22px]">
+                <details key={item.q} className="rm-faq group border border-rm-line bg-white px-[22px]">
                   <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-normal text-rm-blue">
                     <span>{item.q}</span>
                     <ChevronIcon size={20} strokeWidth={2} className="rm-faq-chevron flex-none transition-transform" />

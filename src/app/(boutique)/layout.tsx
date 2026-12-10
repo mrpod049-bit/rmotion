@@ -30,7 +30,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         <div className="max-w-6xl mx-auto px-6 py-2 flex flex-wrap items-center gap-4 text-sm">
           <Link href="/outils" className="font-normal">Outils de coupe</Link>
           <form action="/outils" className="flex-1 min-w-[200px] max-w-md">
-            <input name="q" placeholder="Rechercher une référence, une désignation ISO (CNMG 120408…)" className="w-full rounded border border-gray-300 px-3 py-1.5 text-sm" />
+            <input name="q" placeholder="Rechercher une référence, une désignation ISO (CNMG 120408…)" className="w-full border border-gray-300 px-3 py-1.5 text-sm" />
           </form>
           <div className="ml-auto flex items-center gap-4">
             {user ? (

@@ -126,7 +126,7 @@ function DevisForm() {
         <select
           value={requestType}
           onChange={(e) => setRequestType(e.target.value as "devis" | "general")}
-          className="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-400"
+          className="w-full border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-400"
         >
           <option value="devis">{t.requestTypeQuote}</option>
           <option value="general">{t.requestTypeGeneral}</option>
@@ -146,7 +146,7 @@ function DevisForm() {
         <textarea
           name="message" required rows={5} value={form.message} onChange={handleChange}
           placeholder={t.messagePlaceholder}
-          className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+          className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
         />
       </div>
       <Turnstile onToken={setCaptchaToken} locale={locale} />
@@ -172,7 +172,7 @@ function Field({ label, name, value, onChange, type = "text", required = false, 
       <input
         type={type} name={name} value={value} onChange={onChange}
         required={required} placeholder={placeholder}
-        className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+        className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
       />
     </div>
   );

@@ -144,7 +144,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                 </svg>
               </Link>
               <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full z-50 pt-3">
-                <div className="w-[34rem] max-w-[90vw] bg-white border border-rm-line shadow-xl rounded-[10px] p-6 grid grid-cols-2 gap-x-8 gap-y-2 text-left">
+                <div className="w-[34rem] max-w-[90vw] bg-white border border-rm-line shadow-xl p-6 grid grid-cols-2 gap-x-8 gap-y-2 text-left">
                   <Link
                     href={productsHref}
                     className="col-span-2 pb-2 mb-1 border-b border-rm-line text-sm font-normal text-rm-blue hover:underline underline-offset-4"

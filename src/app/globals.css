@@ -85,7 +85,7 @@
 }
 .pros-cons .card {
   border: 1px solid;
-  border-radius: 0.75rem;
+  border-radius: 0;
   padding: 1.1rem 1.4rem;
 }
 .pros-cons .pros {

@@ -40,7 +40,7 @@ export default async function ProjetPage() {
         <ol className="space-y-10">
           {t.steps.map((step, i) => (
             <li key={i} className="flex gap-6">
-              <div className="flex-shrink-0 w-11 h-11 rounded-full bg-rm-blue text-white flex items-center justify-center font-normal">
+              <div className="flex-shrink-0 w-11 h-11 bg-rm-blue text-white flex items-center justify-center font-normal">
                 {i + 1}
               </div>
               <div className="pt-1">

@@ -26,12 +26,12 @@ export default async function CustomerOrder({ params }: { params: Promise<{ numb
       {o.status !== "cancelled" && o.status !== "pending_payment" && (
         <ol className="mb-8 grid grid-cols-4 gap-2 text-xs">
           {["Confirmée", "En préparation", "Expédiée", "Livrée"].map((l, i) => (
-            <li key={l} className={`rounded px-2 py-2 text-center ${i <= reached ? "bg-rm-blue text-white" : "bg-gray-100 text-gray-500"}`}>{l}</li>
+            <li key={l} className={`px-2 py-2 text-center ${i <= reached ? "bg-rm-blue text-white" : "bg-gray-100 text-gray-500"}`}>{l}</li>
           ))}
         </ol>
       )}
       {o.status === "pending_payment" && (
-        <p className="mb-6 rounded border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="mb-6 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Paiement non finalisé. <Link href={`/commande/${o.number}`} className="underline">Finaliser le paiement</Link>
         </p>
       )}

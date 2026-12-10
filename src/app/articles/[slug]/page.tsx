@@ -112,7 +112,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
       {article.content ? (
         <div
-          className="prose prose-gray max-w-none prose-headings:font-normal prose-img:rounded-lg prose-img:w-full prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
+          className="prose [&_*]:rounded-none! prose-gray max-w-none prose-headings:font-normal prose-img:w-full prose-headings:text-rm-blue prose-strong:font-normal prose-a:font-normal prose-th:font-normal"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
       ) : (

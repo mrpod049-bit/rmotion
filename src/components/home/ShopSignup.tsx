@@ -56,7 +56,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
 
   if (done) {
     return (
-      <div role="status" className="rounded-[10px] border border-rm-line bg-white px-5 py-4">
+      <div role="status" className="border border-rm-line bg-white px-5 py-4">
         <p className="font-normal text-rm-blue">{t.successTitle}</p>
         <p className="mt-1 text-sm text-rm-muted">{t.successText}</p>
       </div>
@@ -78,7 +78,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
           placeholder={t.placeholder}
           required
           aria-describedby={error ? `${id}-error` : undefined}
-          className="flex-[1_1_200px] min-w-0 h-12 px-3.5 rounded-md border border-[#949494] bg-white text-rm-blue text-[15px] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-rm-blue/40 focus:border-rm-blue"
+          className="flex-[1_1_200px] min-w-0 h-12 px-3.5 border border-[#949494] bg-white text-rm-blue text-[15px] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-rm-blue/40 focus:border-rm-blue"
         />
         <button
           type="submit"

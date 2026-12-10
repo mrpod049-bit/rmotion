@@ -121,7 +121,7 @@ export default function HeroShowcase({ videos, labels }: Props) {
     <>
       <div
         ref={frameRef}
-        className="relative aspect-[4/3] rounded-[10px] border border-white/15 overflow-hidden bg-rm-blue"
+        className="relative aspect-[4/3] border border-white/15 overflow-hidden bg-rm-blue"
       >
         {videoKeys.map((key, i) => (
           <video
@@ -163,14 +163,14 @@ export default function HeroShowcase({ videos, labels }: Props) {
           type="button"
           onClick={() => setChoice(!playing)}
           aria-label={playing ? labels.pause : labels.play}
-          className="absolute right-3 top-3 flex size-9 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute right-3 top-3 flex size-9 cursor-pointer items-center justify-center bg-black/55 text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {playing ? <PauseIcon size={18} strokeWidth={2.4} /> : <PlayIcon size={16} strokeWidth={2.2} />}
         </button>
       </div>
       <Link
         href={slide.href}
-        className="absolute left-5 -bottom-[26px] min-w-[240px] rounded-lg bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
+        className="absolute left-5 -bottom-[26px] min-w-[240px] bg-white px-[18px] py-3.5 text-rm-blue shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:bg-rm-surface transition-colors"
       >
         <span key={step} className="block motion-safe:animate-[rm-fade-in_.4s_ease-out]">
           <span className="block text-xs text-rm-muted">
