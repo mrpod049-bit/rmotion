@@ -46,10 +46,10 @@ const fr = {
     steps: {
       title: "De votre besoin à la première pièce",
       items: [
-        { title: "On parle de votre besoin", text: "Par téléphone ou à l'atelier\u00a0: ce que vous voulez produire, en quelle quantité, dans quelle matière." },
-        { title: "Un devis clair", text: "La bonne machine, les options utiles, un prix détaillé. Rien de superflu." },
-        { title: "Livraison et installation", text: "On livre, on installe et on vérifie avec vous que tout tourne." },
-        { title: "Suivi et SAV", text: "Un service après-vente et une assistance technique français, avec des pièces détachées disponibles en 48\u00a0h si besoin." },
+        { title: "Nous échangeons autour de votre besoin", text: "Vos matériaux, votre projet, vos contraintes." },
+        { title: "Construction de votre devis", text: "Nous vous proposons un tarif adapté à votre projet et à vos contraintes." },
+        { title: "Livraison", text: "Assurée par nos partenaires logistiques." },
+        { title: "Maintenance et SAV", text: "Un service après-vente basé en France, pièces disponibles sous 48\u00a0h, téléassistance." },
       ],
     },
     why: {
@@ -371,10 +371,10 @@ const en: Dictionary = {
     steps: {
       title: "From your need to your first part",
       items: [
-        { title: "We talk about your needs", text: "By phone or at the workshop: what you want to produce, in what quantity, in which material." },
-        { title: "A clear quote", text: "The right machine, the useful options, a detailed price. Nothing superfluous." },
-        { title: "Delivery and installation", text: "We deliver, install and check with you that everything runs." },
-        { title: "Follow-up and after-sales", text: "French after-sales service and technical support, with spare parts available within 48 hours if needed." },
+        { title: "We discuss your needs", text: "Your materials, your project, your constraints." },
+        { title: "Building your quote", text: "We offer a price tailored to your project and your constraints." },
+        { title: "Delivery", text: "Handled by our logistics partners." },
+        { title: "Maintenance and after-sales", text: "France-based after-sales service, spare parts available within 48 hours, remote assistance." },
       ],
     },
     why: {
