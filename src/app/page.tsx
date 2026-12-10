@@ -154,8 +154,8 @@ export default async function HomePage() {
       </section>
 
       {/* 3. La gamme : CNC d'abord, laser ensuite */}
-      <section id="machines" className="bg-white py-14 scroll-mt-16">
-        <div className="flex flex-col gap-10">
+      <section id="machines" className="bg-white py-[88px] scroll-mt-16">
+        <div className={`${container} flex flex-col gap-[72px]`}>
           <RangeBlock title={t.range.cncTitle} link={{ href: L("/products/cnc"), label: t.range.cncLink }}>
             <MachineGrid items={cnc} locale={locale} labels={priceLabels} />
           </RangeBlock>
@@ -315,8 +315,7 @@ export default async function HomePage() {
   );
 }
 
-// Bandeau d'une gamme (CNC ou laser) : fond bleu sur toute la largeur de l'écran,
-// contenu aligné sur la grille de la page, cartes machines blanches à angles droits.
+// Gamme (CNC ou laser) : titre, lien vers le catalogue et grille de cartes machines.
 function RangeBlock({
   title,
   link,
@@ -327,16 +326,14 @@ function RangeBlock({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-rm-blue py-12 sm:py-16">
-      <div className={container}>
+    <div>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 className={`${h2Class} text-white`}>{title}</h2>
-        <Link href={link.href} className="font-semibold text-white underline-offset-4 hover:underline">
+        <h2 className={`${h2Class} text-rm-blue`}>{title}</h2>
+        <Link href={link.href} className="font-semibold text-rm-blue underline-offset-4 hover:underline">
           {link.label}
         </Link>
       </div>
       {children}
-      </div>
     </div>
   );
 }

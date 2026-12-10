@@ -12,8 +12,8 @@ const IMG_SCALE: Record<string, number> = {
   "scs-series": 72,
 };
 
-// Carte machine de l'accueil (carré blanc, sans ombre ni angle arrondi) : entièrement
-// cliquable vers la fiche produit.
+// Carte machine de l'accueil (carré blanc à angles droits, ombre légère sur les côtés
+// et le bas) : entièrement cliquable vers la fiche produit.
 export default function HomeProductCard({
   m,
   locale,
@@ -28,7 +28,7 @@ export default function HomeProductCard({
   return (
     <Link
       href={localizeHref(`/products/${m.slug}`, locale)}
-      className="group flex flex-col bg-white"
+      className="group flex flex-col bg-white shadow-rm-card"
     >
       <div className="relative h-[200px] bg-white border-b border-rm-line flex items-center justify-center">
         {image ? (

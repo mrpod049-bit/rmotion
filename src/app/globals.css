@@ -11,6 +11,8 @@
   --color-rm-muted: #666666;
   --color-rm-on-dark: #D4D4D4;
   --color-rm-on-dark-strong: #EDEDED;
+  /* Ombre légère des cartes machines : côtés et bas uniquement (rien en haut). */
+  --shadow-rm-card: 6px 0 10px -6px rgb(0 0 0 / 0.14), -6px 0 10px -6px rgb(0 0 0 / 0.14), 0 8px 10px -6px rgb(0 0 0 / 0.14);
   --font-display: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
