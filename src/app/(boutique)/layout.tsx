@@ -38,7 +38,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
             ) : (
               <Link href="/compte/connexion" className="hover:underline">Espace pro — connexion</Link>
             )}
-            <Link href="/panier" className="rounded bg-rm-blue px-3 py-1.5 text-white">Panier{cartCount > 0 && ` (${cartCount})`}</Link>
+            <Link href="/panier" className="bg-rm-blue px-3 py-1.5 text-white">Panier{cartCount > 0 && ` (${cartCount})`}</Link>
           </div>
         </div>
       </div>

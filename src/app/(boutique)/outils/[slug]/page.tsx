@@ -106,7 +106,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
                         <input type="hidden" name="variant_id" value={v.id} />
                         <input type="hidden" name="back" value={`/outils/${p.slug}`} />
                         <input name="qty" type="number" min="1" max={a} defaultValue={1} className="w-16 rounded border border-gray-300 px-2 py-1" />
-                        <button className="rounded bg-rm-blue px-3 py-1 text-white hover:bg-rm-blue/85">Ajouter</button>
+                        <button className="bg-rm-blue px-3 py-1 text-white hover:bg-rm-blue/85">Ajouter</button>
                       </form>
                     )}
                   </td>
@@ -121,7 +121,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
         <div className="mt-10">
           <h2 className="text-lg font-normal mb-3 text-rm-blue">Produits compatibles</h2>
           <div className="flex flex-wrap gap-3">
-            {compatible.map((c) => <Link key={c.id} href={`/outils/${c.slug}`} className="rounded border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50">{c.name}</Link>)}
+            {compatible.map((c) => <Link key={c.id} href={`/outils/${c.slug}`} className="border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50">{c.name}</Link>)}
           </div>
         </div>
       )}

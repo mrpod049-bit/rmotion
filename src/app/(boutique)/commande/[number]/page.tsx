@@ -48,8 +48,8 @@ export default async function OrderReturnPage({ params, searchParams }: {
           </p>
           {sp.paiement !== "ok" && (
             <div className="flex justify-center gap-3">
-              <form action={retryPayment}><input type="hidden" name="number" value={o.number} /><button className="rounded bg-rm-blue px-5 py-2 text-white">Payer maintenant</button></form>
-              <form action={abandonOrder}><input type="hidden" name="number" value={o.number} /><button className="rounded border border-gray-300 px-5 py-2">Annuler et revenir au panier</button></form>
+              <form action={retryPayment}><input type="hidden" name="number" value={o.number} /><button className="bg-rm-blue px-5 py-2 text-white">Payer maintenant</button></form>
+              <form action={abandonOrder}><input type="hidden" name="number" value={o.number} /><button className="border border-gray-300 px-5 py-2">Annuler et revenir au panier</button></form>
             </div>
           )}
         </>

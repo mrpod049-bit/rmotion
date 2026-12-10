@@ -176,7 +176,7 @@ export default function NewsletterPopup() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full bg-rm-blue text-white px-6 py-3 rounded hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
+                className="w-full bg-rm-blue text-white px-6 py-3 hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
               >
                 {sending ? t.sending : t.submit}
               </button>

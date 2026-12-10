@@ -2,13 +2,13 @@
 export const container = "max-w-[1200px] mx-auto px-6";
 export const h2Class = "font-display font-normal text-[length:clamp(32px,3.4vw,44px)] leading-[1.1]";
 export const btnPrimary =
-  "inline-block text-center bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-base px-6 py-[15px] rounded-md transition-colors";
+  "inline-block text-center bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-base px-6 py-[15px] transition-colors";
 // Bouton secondaire sur fond blanc : contour et texte bleu du logo.
 export const btnOutline =
-  "inline-block text-center border border-rm-blue text-rm-blue hover:bg-rm-blue hover:text-white font-normal text-base px-6 py-[14px] rounded-md transition-colors";
+  "inline-block text-center border border-rm-blue text-rm-blue hover:bg-rm-blue hover:text-white font-normal text-base px-6 py-[14px] transition-colors";
 // Bouton principal sur fond marine (hero, contact) : blanc, texte marine.
 export const btnLight =
-  "inline-block text-center bg-white hover:bg-rm-on-dark-strong text-rm-blue font-normal text-base px-6 py-[15px] rounded-md transition-colors";
+  "inline-block text-center bg-white hover:bg-rm-on-dark-strong text-rm-blue font-normal text-base px-6 py-[15px] transition-colors";
 
 // Icônes au trait (décoratives : aria-hidden).
 type IconProps = { className?: string; size?: number; strokeWidth?: number };

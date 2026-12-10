@@ -87,7 +87,7 @@ export default async function HomePage() {
                 locale={locale}
                 machines={machines.map((m) => ({ id: m.id, name: m.name, slug: m.slug }))}
                 label={t.hero.ctaDatasheet}
-                buttonClassName="inline-block cursor-pointer border-[1.5px] border-white/60 text-white font-normal text-base px-[22px] py-[14px] rounded-md hover:bg-white/10 transition-colors"
+                buttonClassName="inline-block cursor-pointer border-[1.5px] border-white/60 text-white font-normal text-base px-[22px] py-[14px] hover:bg-white/10 transition-colors"
               />
             </div>
             <p className="text-sm text-rm-on-dark">

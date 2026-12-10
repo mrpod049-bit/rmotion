@@ -41,7 +41,7 @@ export default function SignupForm({ action }: { action: (fd: FormData) => Promi
           <div><label className={lbl}>SIRET *</label>
             <div className="flex gap-1">
               <input name="siret" value={siret} onChange={(e) => setSiret(e.target.value)} className={inp} placeholder="14 chiffres" required inputMode="numeric" />
-              <button type="button" onClick={lookup} disabled={loading} className="rounded border border-gray-300 px-2 text-xs whitespace-nowrap">{loading ? "…" : "Vérifier"}</button>
+              <button type="button" onClick={lookup} disabled={loading} className="border border-gray-300 px-2 text-xs whitespace-nowrap">{loading ? "…" : "Vérifier"}</button>
             </div></div>
         ) : (
           <div><label className={lbl}>N° TVA intracommunautaire {country === "CH" || country === "MC" ? "" : "*"}</label>
@@ -70,7 +70,7 @@ export default function SignupForm({ action }: { action: (fd: FormData) => Promi
         <span>J&apos;accepte les <a href="/cgv" target="_blank" className="underline">conditions générales de vente</a> (vente réservée aux professionnels).</span>
       </label>
       <TurnstileField />
-      <button className="w-full rounded bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85">Demander l&apos;ouverture du compte</button>
+      <button className="w-full bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85">Demander l&apos;ouverture du compte</button>
     </form>
   );
 }

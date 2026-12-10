@@ -59,7 +59,7 @@ export default async function ProjetPage() {
           <p className="text-gray-200 mb-8">{t.ctaText}</p>
           <Link
             href={localizeHref("/devis", locale)}
-            className="inline-block bg-white text-gray-900 px-6 py-3 rounded font-normal hover:bg-gray-100 transition-colors"
+            className="inline-block bg-white text-gray-900 px-6 py-3 font-normal hover:bg-gray-100 transition-colors"
           >
             {t.ctaButton}
           </Link>

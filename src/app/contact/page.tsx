@@ -81,7 +81,7 @@ export default function ContactPage() {
         {error && <p className="text-red-500 text-sm">{error}</p>}
         <button
           type="submit" disabled={sending || (turnstileEnabled && !captchaToken)}
-          className="bg-rm-blue text-white px-6 py-3 rounded hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
+          className="bg-rm-blue text-white px-6 py-3 hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
         >
           {sending ? t.sending : t.send}
         </button>

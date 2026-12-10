@@ -268,7 +268,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
               <Link
                 href={L("/devis")}
                 onClick={close}
-                className="block text-center bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-base px-6 py-[15px] rounded-md transition-colors"
+                className="block text-center bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-base px-6 py-[15px] transition-colors"
               >
                 {t.quote}
               </Link>

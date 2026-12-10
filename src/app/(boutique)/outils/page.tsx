@@ -57,7 +57,7 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
           <div className="flex flex-wrap gap-1">
             {Object.entries(MATERIAL_GROUPS).map(([k, m]) => (
               <Link key={k} href={qs({ mat: mat === k ? null : k })} title={m.label}
-                className={`rounded px-2 py-1 text-xs font-normal text-white ${m.color} ${mat && mat !== k ? "opacity-30" : ""}`}>{k}</Link>
+                className={`px-2 py-1 text-xs font-normal text-white ${m.color} ${mat && mat !== k ? "opacity-30" : ""}`}>{k}</Link>
             ))}
           </div>
           {mat && <p className="mt-1 text-xs text-gray-500">{MATERIAL_GROUPS[mat]?.label}</p>}

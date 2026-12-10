@@ -45,7 +45,7 @@ export default async function CartPage() {
             </div>
             <div className="mt-3 flex justify-between">
               <Link href="/outils" className="text-sm underline">← Continuer mes achats</Link>
-              <button className="rounded border border-gray-300 px-3 py-1.5 text-sm">Mettre à jour les quantités</button>
+              <button className="border border-gray-300 px-3 py-1.5 text-sm">Mettre à jour les quantités</button>
             </div>
           </form>
 
@@ -56,9 +56,9 @@ export default async function CartPage() {
             {user.status !== "approved" ? (
               <p className="rounded border border-amber-200 bg-amber-50 p-3 text-amber-800">Votre compte doit être validé avant de pouvoir commander.</p>
             ) : problems.length > 0 || belowMin ? (
-              <button disabled className="w-full rounded bg-gray-300 py-2.5 text-white">Commander</button>
+              <button disabled className="w-full bg-gray-300 py-2.5 text-white">Commander</button>
             ) : (
-              <Link href="/commande" className="block w-full rounded bg-rm-blue py-2.5 text-center text-white hover:bg-rm-blue/85">Commander</Link>
+              <Link href="/commande" className="block w-full bg-rm-blue py-2.5 text-center text-white hover:bg-rm-blue/85">Commander</Link>
             )}
           </div>
         </>

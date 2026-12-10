@@ -107,7 +107,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <div className="flex justify-between text-base font-normal border-t pt-2"><span>Total TTC</span><span>{eur(t.total_ttc)}</span></div>
           </div>
           {t.shipping_ht === null && <p className="mt-3 text-red-600">Livraison non calculable pour cette destination : contactez-nous pour un devis.</p>}
-          <button form="checkout" disabled={blocked} className="mt-4 w-full rounded bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85 disabled:bg-gray-300">
+          <button form="checkout" disabled={blocked} className="mt-4 w-full bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85 disabled:bg-gray-300">
             Commander avec obligation de paiement
           </button>
           <Link href="/panier" className="mt-2 block text-center text-xs underline">Modifier le panier</Link>

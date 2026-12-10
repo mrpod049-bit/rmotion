@@ -83,7 +83,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
         <button
           type="submit"
           disabled={sending}
-          className="h-12 px-5 rounded-md bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-[15px] cursor-pointer transition-colors disabled:opacity-60"
+          className="h-12 px-5 bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-[15px] cursor-pointer transition-colors disabled:opacity-60"
         >
           {sending ? n.sending : t.submit}
         </button>

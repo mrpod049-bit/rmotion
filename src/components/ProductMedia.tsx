@@ -41,7 +41,7 @@ export default function ProductMedia({
   if (!model3d) return photos;
 
   const tabClass = (active: boolean) =>
-    `flex items-center gap-2 px-4 py-2 text-sm rounded-full border transition-colors ${
+    `flex items-center gap-2 px-4 py-2 text-sm border transition-colors ${
       active
         ? "bg-rm-blue border-rm-blue text-white"
         : "bg-white border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900"

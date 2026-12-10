@@ -119,7 +119,7 @@ export default function FicheTechniqueButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={buttonClassName ?? "inline-flex items-center gap-2 border border-gray-300 text-gray-900 px-6 py-3 rounded hover:bg-gray-50 transition-colors"}
+        className={buttonClassName ?? "inline-flex items-center gap-2 border border-gray-300 text-gray-900 px-6 py-3 hover:bg-gray-50 transition-colors"}
       >
         {!label && (
         <svg className="w-4 h-4 shrink-0 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -184,7 +184,7 @@ export default function FicheTechniqueButton({
                   {error && <p className="text-red-500 text-sm">{error}</p>}
                   <button
                     type="submit" disabled={sending || (turnstileEnabled && !captchaToken)}
-                    className="w-full bg-rm-blue text-white px-6 py-3 rounded hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
+                    className="w-full bg-rm-blue text-white px-6 py-3 hover:bg-rm-blue/85 transition-colors disabled:opacity-50"
                   >
                     {sending ? t.sending : t.submit}
                   </button>
