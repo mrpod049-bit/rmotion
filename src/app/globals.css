@@ -1,23 +1,24 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Charte de la page d'accueil (et du header/footer) : couleurs et polices.
-   Les variables --font-barlow / --font-inter sont posées par next/font dans le layout. */
+/* Charte du site (accueil, header, footer) : mêmes valeurs RGB et même police que le
+   site en ligne. Marine #0F3151 / #0D2F4E (blocs sombres, pied de page), bleu #184F79
+   (survol #134063) pour boutons et accents. Police : pile système (font-sans de Tailwind). */
 @theme inline {
-  --color-rm-navy: #0B2545;
-  --color-rm-night: #081C35;
-  --color-rm-steel: #1F4E79;
-  --color-rm-accent: #C2410C;
-  --color-rm-accent-hover: #9A3412;
-  --color-rm-accent-light: #FDBA74;
+  --color-rm-navy: #0F3151;
+  --color-rm-night: #0D2F4E;
+  --color-rm-steel: #184F79;
+  --color-rm-accent: #184F79;
+  --color-rm-accent-hover: #134063;
+  --color-rm-accent-light: #A9C7E3; /* teinte claire de #184F79, lisible sur fond marine */
   --color-rm-surface: #F3F5F8;
   --color-rm-line: #DCE3EB;
   --color-rm-ink: #334155;
   --color-rm-muted: #5B6B7F;
   --color-rm-on-dark: #C9D6E5;
   --color-rm-on-dark-strong: #E2E8F0;
-  --font-display: var(--font-barlow), var(--font-inter), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-display: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-body: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 :root {

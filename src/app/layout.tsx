@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow, Geist, Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -13,9 +13,6 @@ import { getMachines } from "@/lib/catalog";
 import { getLocale } from "@/i18n/server";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Charte de l'accueil, du header et du footer : Barlow (titres, prix) + Inter (texte).
-const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const SITE_URL = "https://www.rmotion.fr";
 
@@ -97,7 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const machines = await getMachines(locale === "en");
   const navProducts = machines.map((m) => ({ slug: m.slug, name: m.name, type: m.type, category: m.category }));
   return (
-    <html lang={locale} className={`${geist.variable} ${barlow.variable} ${inter.variable} h-full bg-white`}>
+    <html lang={locale} className={`${geist.variable} h-full bg-white`}>
       <body className="min-h-full flex flex-col text-gray-900 antialiased font-sans">
         <script
           type="application/ld+json"

@@ -1,18 +1,13 @@
-import type { ReactNode } from "react";
-
-// Briques visuelles partagées par les sections de l'accueil (charte de la maquette).
+// Briques visuelles partagées par les sections de l'accueil (charte du site).
 export const container = "max-w-[1200px] mx-auto px-6";
-export const eyebrowClass = "block text-[13px] font-semibold uppercase tracking-[.14em]";
 export const h2Class = "font-display font-bold text-[length:clamp(32px,3.4vw,44px)] leading-[1.1]";
 export const btnPrimary =
   "inline-block text-center bg-rm-accent hover:bg-rm-accent-hover text-white font-semibold text-base px-6 py-[15px] rounded-md transition-colors";
+// Bouton principal sur fond marine (hero, contact) : blanc, texte marine.
+export const btnLight =
+  "inline-block text-center bg-white hover:bg-rm-on-dark-strong text-rm-navy font-semibold text-base px-6 py-[15px] rounded-md transition-colors";
 export const btnNavy =
   "inline-block text-center bg-rm-navy hover:bg-rm-steel text-white font-semibold text-base px-6 py-[15px] rounded-md transition-colors";
-
-// Surtitre : orange sur fond clair, orange clair sur fond sombre.
-export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <span className={`${eyebrowClass} ${dark ? "text-rm-accent-light" : "text-rm-accent"}`}>{children}</span>;
-}
 
 // Icônes au trait (décoratives : aria-hidden).
 type IconProps = { className?: string; size?: number; strokeWidth?: number };

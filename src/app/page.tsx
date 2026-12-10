@@ -7,12 +7,11 @@ import {
   BoxIcon,
   CheckIcon,
   ChevronIcon,
-  Eyebrow,
   MailIcon,
   PhoneIcon,
   ShieldIcon,
   btnNavy,
-  btnPrimary,
+  btnLight,
   container,
   h2Class,
 } from "@/components/home/ui";
@@ -52,7 +51,6 @@ export default async function HomePage() {
       <section className="bg-rm-navy text-white">
         <div className={`${container} pt-12 pb-20 sm:pt-[72px] sm:pb-[88px] flex flex-wrap gap-12 items-center`}>
           <div className="flex-[1_1_460px] min-w-0 flex flex-col gap-6">
-            <Eyebrow dark>{t.hero.eyebrow}</Eyebrow>
             <h1 className="font-display font-bold text-[length:clamp(40px,4.6vw,64px)] leading-[1.04]">{t.hero.title}</h1>
             <p className="text-lg leading-[1.6] text-rm-on-dark max-w-[540px]">{t.hero.subtitle}</p>
             {minPrice && (
@@ -64,7 +62,7 @@ export default async function HomePage() {
               </p>
             )}
             <div className="flex flex-wrap gap-3">
-              <a href="#machines" className={btnPrimary}>
+              <a href="#machines" className={btnLight}>
                 {t.hero.ctaMachines}
               </a>
               <FicheTechniqueButton
@@ -127,7 +125,7 @@ export default async function HomePage() {
       {/* 3. La gamme : CNC d'abord, laser ensuite */}
       <section id="machines" className="bg-white py-[88px] scroll-mt-16">
         <div className={container}>
-          <RangeHeader eyebrow={t.range.eyebrow} title={t.range.cncTitle} link={{ href: L("/products/cnc"), label: t.range.cncLink }} />
+          <RangeHeader title={t.range.cncTitle} link={{ href: L("/products/cnc"), label: t.range.cncLink }} />
           <MachineGrid items={cnc} locale={locale} labels={priceLabels} />
           <div className="mt-[72px]">
             <RangeHeader title={t.range.laserTitle} link={{ href: L("/products/laser"), label: t.range.laserLink }} />
@@ -139,8 +137,7 @@ export default async function HomePage() {
       {/* 4. Comment ça se passe */}
       <section className="bg-white py-[88px]">
         <div className={container}>
-          <Eyebrow>{t.steps.eyebrow}</Eyebrow>
-          <h2 className={`${h2Class} text-rm-navy mt-2.5`}>{t.steps.title}</h2>
+          <h2 className={`${h2Class} text-rm-navy`}>{t.steps.title}</h2>
           <ol className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-7">
             {t.steps.items.map((step, i) => (
               <li key={step.title} className="border-t-[3px] border-rm-navy pt-5 flex flex-col gap-2">
@@ -159,8 +156,7 @@ export default async function HomePage() {
       <section className="bg-rm-surface py-[88px]">
         <div className={container}>
           <div className="max-w-[720px]">
-            <Eyebrow>{t.why.eyebrow}</Eyebrow>
-            <h2 className={`${h2Class} text-rm-navy mt-2.5`}>{t.why.title}</h2>
+            <h2 className={`${h2Class} text-rm-navy`}>{t.why.title}</h2>
           </div>
           <div className="mt-10 rounded-[10px] bg-rm-navy px-6 py-8 sm:px-10 sm:py-9">
             <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-10 gap-y-5">
@@ -179,8 +175,7 @@ export default async function HomePage() {
       <section className="bg-rm-navy text-white py-[88px]">
         <div className={`${container} flex flex-wrap gap-12 items-center`}>
           <div className="flex-[1_1_480px] min-w-0">
-            <Eyebrow dark>{t.philosophy.eyebrow}</Eyebrow>
-            <p className="mt-4 max-w-[880px] font-display font-semibold text-[length:clamp(28px,3vw,40px)] leading-[1.2] text-white">
+            <p className="max-w-[880px] font-display font-semibold text-[length:clamp(28px,3vw,40px)] leading-[1.2] text-white">
               {t.philosophy.quote}
             </p>
             <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-rm-on-dark">{t.philosophy.text}</p>
@@ -215,8 +210,7 @@ export default async function HomePage() {
         <div className={container}>
           <div className="rounded-xl border border-rm-line p-6 sm:p-10 flex flex-wrap gap-6 items-center justify-between">
             <div className="flex-[1_1_520px] min-w-0">
-              <Eyebrow>{t.custom.eyebrow}</Eyebrow>
-              <h2 className="mt-2 font-display font-bold text-[28px] sm:text-[32px] leading-[1.15] text-rm-navy">{t.custom.title}</h2>
+              <h2 className="font-display font-bold text-[28px] sm:text-[32px] leading-[1.15] text-rm-navy">{t.custom.title}</h2>
               <p className="mt-2.5 text-base leading-[1.6]">{t.custom.text}</p>
             </div>
             <Link href={L("/projet")} className={btnNavy}>
@@ -231,8 +225,7 @@ export default async function HomePage() {
         <section id="faq" className="bg-rm-surface py-[88px] scroll-mt-16">
           <div className={`${container} flex flex-wrap gap-x-16 gap-y-10`}>
             <div className="flex-[1_1_320px] min-w-0">
-              <Eyebrow>{t.faq.eyebrow}</Eyebrow>
-              <h2 className={`${h2Class} text-rm-navy mt-2.5`}>{t.faq.title}</h2>
+              <h2 className={`${h2Class} text-rm-navy`}>{t.faq.title}</h2>
               <p className="mt-3 text-base leading-[1.6]">{t.faq.text}</p>
               <Link href={L("/articles")} className="inline-block mt-2 font-semibold text-rm-navy underline underline-offset-2 hover:text-rm-accent">
                 {t.faq.link}
@@ -259,7 +252,7 @@ export default async function HomePage() {
           <h2 className="font-display font-bold text-[length:clamp(34px,3.6vw,48px)] leading-[1.08]">{t.contact.title}</h2>
           <p className="mt-4 max-w-[520px] text-lg leading-[1.6] text-rm-on-dark">{t.contact.text}</p>
           <div className="mt-7">
-            <Link href={L("/devis")} className={btnPrimary}>
+            <Link href={L("/devis")} className={btnLight}>
               {t.contact.cta}
             </Link>
           </div>
@@ -280,8 +273,7 @@ export default async function HomePage() {
       <section className="bg-rm-surface py-14">
         <div className={`${container} flex flex-wrap gap-x-16 gap-y-7 items-end justify-between`}>
           <div className="flex-[1_1_480px] min-w-0">
-            <Eyebrow>{t.shop.eyebrow}</Eyebrow>
-            <h2 className="mt-2 max-w-[640px] font-display font-bold text-[24px] sm:text-[28px] leading-[1.2] text-rm-navy">{t.shop.title}</h2>
+            <h2 className="max-w-[640px] font-display font-bold text-[24px] sm:text-[28px] leading-[1.2] text-rm-navy">{t.shop.title}</h2>
           </div>
           <div className="flex-[1_1_380px] min-w-0 max-w-[480px]">
             <ShopSignup locale={locale} />
@@ -292,20 +284,11 @@ export default async function HomePage() {
   );
 }
 
-function RangeHeader({
-  eyebrow,
-  title,
-  link,
-}: {
-  eyebrow?: string;
-  title: string;
-  link: { href: string; label: string };
-}) {
+function RangeHeader({ title, link }: { title: string; link: { href: string; label: string } }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2 className={`${h2Class} text-rm-navy ${eyebrow ? "mt-2.5" : ""}`}>{title}</h2>
+        <h2 className={`${h2Class} text-rm-navy`}>{title}</h2>
       </div>
       <Link href={link.href} className="font-semibold text-rm-navy hover:text-rm-accent">
         {link.label}

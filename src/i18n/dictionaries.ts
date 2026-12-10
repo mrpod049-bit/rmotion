@@ -19,7 +19,6 @@ const fr = {
   },
   home: {
     hero: {
-      eyebrow: "Machines laser & CNC pour TPE et PME",
       title: "Machines compétitives, pensées pour votre entreprise.",
       subtitle:
         "Nous concevons et distribuons des machines-outils laser & CNC, conçues par et pour les petites entreprises.",
@@ -37,14 +36,12 @@ const fr = {
       { title: "Un technicien joignable", text: "En semaine de 8\u00a0h à 18\u00a0h, avec télédépannage." },
     ],
     range: {
-      eyebrow: "La gamme",
       cncTitle: "Usinage, fraisage et tournage",
       cncLink: "Voir les machines CNC →",
       laserTitle: "Découpe, marquage, soudure et décapage laser",
       laserLink: "Voir les machines laser →",
     },
     steps: {
-      eyebrow: "Comment ça se passe",
       title: "De votre besoin à la première pièce",
       items: [
         { title: "On parle de votre besoin", text: "Par téléphone ou à l'atelier\u00a0: ce que vous voulez produire, en quelle quantité, dans quelle matière." },
@@ -54,7 +51,6 @@ const fr = {
       ],
     },
     why: {
-      eyebrow: "Pourquoi Rmotion",
       title: "Pourquoi nous choisir\u00a0?",
       items: [
         "Un interlocuteur en France, joignable en semaine de 8\u00a0h à 18\u00a0h",
@@ -65,14 +61,12 @@ const fr = {
       ],
     },
     philosophy: {
-      eyebrow: "Notre philosophie",
       quote: "«\u00a0Une machine n'a pas besoin d'être volumineuse et onéreuse pour répondre à un besoin.\u00a0»",
       text: "Compactes, fonctionnelles, modulaires. Nous avons pensé nos gammes de machines pour les ateliers désireux de se développer sans sacrifier leur trésorerie.",
       link: "Lire notre philosophie →",
       founderRole: "Fondateur de Rmotion",
     },
     custom: {
-      eyebrow: "Sur mesure",
       title: "Vous avez un besoin spécifique hors catalogue\u00a0?",
       text: "Modification de machine existante, conception ou sourcing, nous sommes en mesure d'accompagner votre projet.",
       cta: "Décrire mon projet",
@@ -80,7 +74,6 @@ const fr = {
     // Une réponse vide, ou qui contient {city} tant que la ville n'est pas
     // renseignée (lib/site-info.ts), masque la question.
     faq: {
-      eyebrow: "Questions fréquentes",
       title: "Avant d'acheter",
       text: "Des questions techniques, réglementaires ou sécuritaires\u00a0?",
       link: "Consultez nos guides →",
@@ -98,7 +91,6 @@ const fr = {
       cta: "Demander un devis",
     },
     shop: {
-      eyebrow: "Bientôt",
       title: "Ouverture prochaine de notre boutique dédiée aux petits outillages et consommables",
       label: "Être prévenu de l'ouverture",
       placeholder: "vous@atelier.fr",
@@ -350,7 +342,6 @@ const en: Dictionary = {
   },
   home: {
     hero: {
-      eyebrow: "Laser & CNC machines for small businesses",
       title: "Competitive machines, designed for your business.",
       subtitle:
         "We design and distribute laser & CNC machine tools, built by and for small businesses.",
@@ -368,14 +359,12 @@ const en: Dictionary = {
       { title: "A technician you can reach", text: "Weekdays from 8\u00a0am to 6\u00a0pm, with remote troubleshooting." },
     ],
     range: {
-      eyebrow: "The range",
       cncTitle: "Machining, milling and turning",
       cncLink: "View CNC machines →",
       laserTitle: "Laser cutting, marking, welding and cleaning",
       laserLink: "View laser machines →",
     },
     steps: {
-      eyebrow: "How it works",
       title: "From your need to your first part",
       items: [
         { title: "We talk about your needs", text: "By phone or at the workshop: what you want to produce, in what quantity, in which material." },
@@ -385,7 +374,6 @@ const en: Dictionary = {
       ],
     },
     why: {
-      eyebrow: "Why Rmotion",
       title: "Why choose us?",
       items: [
         "A contact in France, available on weekdays from 8\u00a0am to 6\u00a0pm",
@@ -396,20 +384,17 @@ const en: Dictionary = {
       ],
     },
     philosophy: {
-      eyebrow: "Our philosophy",
       quote: "“A machine doesn't need to be bulky and expensive to meet a need.”",
       text: "Compact, functional, modular. We designed our machine ranges for workshops that want to grow without sacrificing their cash flow.",
       link: "Read our philosophy →",
       founderRole: "Founder of Rmotion",
     },
     custom: {
-      eyebrow: "Custom builds",
       title: "Have a specific need beyond our catalogue?",
       text: "Modifying an existing machine, design or sourcing: we can support your project.",
       cta: "Describe my project",
     },
     faq: {
-      eyebrow: "Frequently asked questions",
       title: "Before you buy",
       text: "Technical, regulatory or safety questions?",
       link: "Read our guides →",
@@ -427,7 +412,6 @@ const en: Dictionary = {
       cta: "Request a quote",
     },
     shop: {
-      eyebrow: "Coming soon",
       title: "Our shop for small tooling and consumables opens soon",
       label: "Get notified when it opens",
       placeholder: "you@workshop.com",
