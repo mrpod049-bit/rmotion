@@ -1,6 +1,25 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Charte de la page d'accueil (et du header/footer) : couleurs et polices.
+   Les variables --font-barlow / --font-inter sont posées par next/font dans le layout. */
+@theme inline {
+  --color-rm-navy: #0B2545;
+  --color-rm-night: #081C35;
+  --color-rm-steel: #1F4E79;
+  --color-rm-accent: #C2410C;
+  --color-rm-accent-hover: #9A3412;
+  --color-rm-accent-light: #FDBA74;
+  --color-rm-surface: #F3F5F8;
+  --color-rm-line: #DCE3EB;
+  --color-rm-ink: #334155;
+  --color-rm-muted: #5B6B7F;
+  --color-rm-on-dark: #C9D6E5;
+  --color-rm-on-dark-strong: #E2E8F0;
+  --font-display: var(--font-barlow), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
 :root {
   --font-geist-sans: "Geist", sans-serif;
 }
@@ -160,17 +179,27 @@
   }
 }
 
-/* Carrousel Hero : défilement horizontal continu et sans couture. */
-@keyframes hero-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Accueil : le pied de page touche directement la dernière section (pas de marge). */
+body:has(.rm-home) .site-footer {
+  margin-top: 0;
 }
-.hero-marquee {
-  animation-name: hero-scroll;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
+
+/* Quadrillage discret (cadre du visuel du hero, en attendant la vidéo). */
+.rm-grid-dark {
+  background-color: #0F2F55;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-marquee { animation: none; }
+
+/* FAQ : flèche qui pivote à l'ouverture, sans le marqueur natif. */
+.rm-faq summary {
+  list-style: none;
+}
+.rm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.rm-faq[open] .rm-faq-chevron {
+  transform: rotate(180deg);
 }

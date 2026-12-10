@@ -58,9 +58,9 @@ export async function GET() {
 
   lines.push(
     "## Informations pratiques",
-    "- Garantie : 1 an sur toutes les machines",
+    "- Garantie : 1 an sur toutes les machines, hors pièces d'usure",
     "- Délai de livraison indicatif : 45 à 60 jours",
-    "- SAV et référents techniques joignables de 8h à 17h, du lundi au vendredi",
+    "- SAV et référents techniques joignables de 8h à 18h, du lundi au vendredi",
     "- Devis sur mesure : " + SITE + "/devis",
     "- Contact : " + SITE + "/contact — contact@rmotion.fr — +33 7 81 49 26 85",
     "- Zone desservie : France",

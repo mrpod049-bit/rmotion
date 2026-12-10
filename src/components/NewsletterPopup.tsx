@@ -47,7 +47,10 @@ export default function NewsletterPopup() {
   }, [pathname]);
 
   // Arme les déclencheurs (intention de sortie + délai), une seule fois par visiteur.
+  // Jamais sur l'accueil : le bloc « Boutique » en bas de page y propose déjà l'inscription.
+  // (La mémorisation de la provenance Meta ci-dessus reste active sur l'accueil.)
   useEffect(() => {
+    if (pathname === "/" || pathname === "/en") return;
     if (armed.current) return;
     // Tous les premiers visiteurs (une fois par visiteur), plus seulement le trafic Meta.
     let eligible = false;

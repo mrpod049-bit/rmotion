@@ -21,6 +21,10 @@ const TXT = {
     close: "Fermer",
     emailInvalid: "Merci d'indiquer un email valide.",
     error: "Une erreur est survenue. Réessayez.",
+    textPick: "Choisissez une machine et indiquez votre email : nous vous envoyons sa fiche technique.",
+    machine: "Machine",
+    machinePlaceholder: "Choisissez une machine",
+    machineRequired: "Merci de choisir une machine.",
   },
   en: {
     cta: "Datasheet",
@@ -35,20 +39,35 @@ const TXT = {
     close: "Close",
     emailInvalid: "Please enter a valid email.",
     error: "Something went wrong. Please try again.",
+    textPick: "Pick a machine and leave your email: we'll send you its datasheet.",
+    machine: "Machine",
+    machinePlaceholder: "Choose a machine",
+    machineRequired: "Please choose a machine.",
   },
 } as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type DatasheetMachine = { id: number | string; name: string; slug: string };
+
+// Deux usages :
+// - fiche produit : machineId / machineName / machineSlug fixent la machine ;
+// - accueil : `machines` affiche une liste déroulante pour la choisir.
+// `label` et `buttonClassName` permettent d'adapter le bouton à la charte de la page.
 export default function FicheTechniqueButton({
-  machineId, machineName, machineSlug, locale,
+  machineId, machineName, machineSlug, locale, machines, label, buttonClassName,
 }: {
-  machineId: number | string;
-  machineName: string;
-  machineSlug: string;
+  machineId?: number | string;
+  machineName?: string;
+  machineSlug?: string;
   locale: Locale;
+  machines?: DatasheetMachine[];
+  label?: string;
+  buttonClassName?: string;
 }) {
   const t = TXT[locale] ?? TXT.fr;
+  const pick = Boolean(machines?.length);
+  const [pickedSlug, setPickedSlug] = useState("");
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [nom, setNom] = useState("");
@@ -70,13 +89,18 @@ export default function FicheTechniqueButton({
     setError("");
     const value = email.trim();
     if (!EMAIL_RE.test(value)) { setError(t.emailInvalid); return; }
+    const picked = pick ? machines!.find((m) => m.slug === pickedSlug) : null;
+    if (pick && !picked) { setError(t.machineRequired); return; }
+    const target = picked
+      ? { id: picked.id, name: picked.name, slug: picked.slug }
+      : { id: machineId ?? null, name: machineName ?? "", slug: machineSlug ?? "" };
     setSending(true);
     const res = await fetch("/api/fiche-technique", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: value, nom: nom.trim() || null,
-        machine_id: machineId, machine_name: machineName, machine_slug: machineSlug,
+        machine_id: target.id, machine_name: target.name, machine_slug: target.slug,
         attribution: getAttribution(), turnstileToken: captchaToken,
       }),
     }).catch(() => null);
@@ -84,7 +108,7 @@ export default function FicheTechniqueButton({
     if (res && res.ok) {
       setDone(true);
       gtagConversion("fiche_technique", { value: 5.0, currency: "EUR" });
-      pixelTrack("Lead", { source: "fiche_technique", content_name: machineName });
+      pixelTrack("Lead", { source: "fiche_technique", content_name: target.name });
     } else {
       setError(t.error);
     }
@@ -95,21 +119,23 @@ export default function FicheTechniqueButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 border border-gray-300 text-gray-900 px-6 py-3 rounded hover:bg-gray-50 transition-colors"
+        className={buttonClassName ?? "inline-flex items-center gap-2 border border-gray-300 text-gray-900 px-6 py-3 rounded hover:bg-gray-50 transition-colors"}
       >
+        {!label && (
         <svg className="w-4 h-4 shrink-0 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
           <polyline points="14 2 14 8 20 8" />
           <line x1="12" y1="18" x2="12" y2="12" />
           <polyline points="9 15 12 18 15 15" />
         </svg>
-        {t.cta}
+        )}
+        {label ?? t.cta}
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={t.title}>
           <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-          <div className="relative bg-white rounded-xl shadow-xl max-w-md w-full p-8">
+          <div className="relative bg-white text-gray-900 text-left rounded-xl shadow-xl max-w-md w-full p-8">
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -130,8 +156,20 @@ export default function FicheTechniqueButton({
             ) : (
               <>
                 <h2 className="text-xl font-semibold mb-1">{t.title}</h2>
-                <p className="text-gray-500 text-sm mb-5">{machineName} — {t.text}</p>
+                <p className="text-gray-500 text-sm mb-5">{pick ? t.textPick : `${machineName} — ${t.text}`}</p>
                 <form onSubmit={submit} className="space-y-4">
+                  {pick && (
+                    <select
+                      value={pickedSlug} onChange={(e) => setPickedSlug(e.target.value)}
+                      aria-label={t.machine} required
+                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400"
+                    >
+                      <option value="">{t.machinePlaceholder}</option>
+                      {machines!.map((m) => (
+                        <option key={m.slug} value={m.slug}>{m.name}</option>
+                      ))}
+                    </select>
+                  )}
                   <input
                     type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.email} aria-label={t.email} required

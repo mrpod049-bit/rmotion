@@ -3,8 +3,8 @@ import { usePathname } from "next/navigation";
 
 export default function BackgroundPattern() {
   const path = usePathname();
-  // Pas de motif sur la page d'accueil
-  if (path === "/") return null;
+  // Pas de motif sur la page d'accueil (FR et EN)
+  if (path === "/" || path === "/en") return null;
   return (
     <>
       <div aria-hidden className="site-pattern" />
