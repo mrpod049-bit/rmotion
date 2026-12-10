@@ -42,7 +42,7 @@ export function HeroPrice({ label, suffix }: { label: string; suffix: string }) 
       <span className="text-[15px] text-rm-on-dark">{label}</span>
       <span
         key={step}
-        className="font-display font-bold text-[40px] leading-none motion-safe:animate-[rm-fade-in_.4s_ease-out]"
+        className="font-display font-normal text-[40px] leading-none motion-safe:animate-[rm-fade-in_.4s_ease-out]"
       >
         {slide.price}
         {"\u00a0"}
@@ -176,7 +176,7 @@ export default function HeroShowcase({ videos, labels }: Props) {
           <span className="block text-xs text-rm-muted">
             {slide.name} · {slide.category}
           </span>
-          <span className="block font-display font-bold text-[22px] leading-tight">
+          <span className="block font-display font-normal text-[22px] leading-tight">
             {labels.priceFrom}
             {" "}
             {slide.price}

@@ -57,7 +57,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
   if (done) {
     return (
       <div role="status" className="rounded-[10px] border border-rm-line bg-white px-5 py-4">
-        <p className="font-semibold text-rm-blue">{t.successTitle}</p>
+        <p className="font-normal text-rm-blue">{t.successTitle}</p>
         <p className="mt-1 text-sm text-rm-muted">{t.successText}</p>
       </div>
     );
@@ -83,7 +83,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
         <button
           type="submit"
           disabled={sending}
-          className="h-12 px-5 rounded-md bg-rm-blue hover:bg-rm-blue/85 text-white font-semibold text-[15px] cursor-pointer transition-colors disabled:opacity-60"
+          className="h-12 px-5 rounded-md bg-rm-blue hover:bg-rm-blue/85 text-white font-normal text-[15px] cursor-pointer transition-colors disabled:opacity-60"
         >
           {sending ? n.sending : t.submit}
         </button>
