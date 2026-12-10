@@ -87,7 +87,7 @@ export default function MetaPixel() {
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="rounded bg-[#0f3151] px-4 py-1.5 text-sm text-white hover:bg-[#184f79] sm:py-2"
+            className="rounded bg-rm-blue px-4 py-1.5 text-sm text-white hover:bg-rm-blue/85 sm:py-2"
           >
             {t.accept}
           </button>
