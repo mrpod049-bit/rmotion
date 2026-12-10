@@ -48,7 +48,7 @@ export default async function Footer() {
 
         {columns.map((col) => (
           <div key={col.heading} className="flex flex-col gap-2.5">
-            <p className="font-semibold text-white">{col.heading}</p>
+            <p className="font-normal text-white">{col.heading}</p>
             {col.links.map((l) => (
               <Link key={l.href} href={l.href} className={linkClass}>
                 {l.label}
@@ -58,7 +58,7 @@ export default async function Footer() {
         ))}
 
         <div className="flex flex-col gap-2.5">
-          <p className="font-semibold text-white">{t.contactHeading}</p>
+          <p className="font-normal text-white">{t.contactHeading}</p>
           <a href={CONTACT.phoneHref} className={linkClass}>{CONTACT.phoneDisplay}</a>
           <a href={CONTACT.emailHref} className={linkClass}>{CONTACT.email}</a>
           <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram</a>
