@@ -139,7 +139,7 @@ export default function Product3DViewer({
           <p className="text-xs uppercase tracking-wider text-gray-400">{loadingLabel}</p>
           <div className="w-40 h-1 rounded-full bg-gray-200 overflow-hidden">
             <div
-              className="h-full bg-gray-900 transition-[width] duration-200"
+              className="h-full bg-rm-blue transition-[width] duration-200"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>

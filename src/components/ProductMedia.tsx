@@ -43,7 +43,7 @@ export default function ProductMedia({
   const tabClass = (active: boolean) =>
     `flex items-center gap-2 px-4 py-2 text-sm rounded-full border transition-colors ${
       active
-        ? "bg-gray-900 border-gray-900 text-white"
+        ? "bg-rm-blue border-rm-blue text-white"
         : "bg-white border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900"
     }`;
 

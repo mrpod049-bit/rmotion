@@ -106,7 +106,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
                         <input type="hidden" name="variant_id" value={v.id} />
                         <input type="hidden" name="back" value={`/outils/${p.slug}`} />
                         <input name="qty" type="number" min="1" max={a} defaultValue={1} className="w-16 rounded border border-gray-300 px-2 py-1" />
-                        <button className="rounded bg-gray-900 px-3 py-1 text-white hover:bg-gray-700">Ajouter</button>
+                        <button className="rounded bg-rm-blue px-3 py-1 text-white hover:bg-rm-blue/85">Ajouter</button>
                       </form>
                     )}
                   </td>

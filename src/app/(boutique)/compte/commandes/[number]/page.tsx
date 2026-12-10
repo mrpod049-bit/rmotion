@@ -26,7 +26,7 @@ export default async function CustomerOrder({ params }: { params: Promise<{ numb
       {o.status !== "cancelled" && o.status !== "pending_payment" && (
         <ol className="mb-8 grid grid-cols-4 gap-2 text-xs">
           {["Confirmée", "En préparation", "Expédiée", "Livrée"].map((l, i) => (
-            <li key={l} className={`rounded px-2 py-2 text-center ${i <= reached ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-500"}`}>{l}</li>
+            <li key={l} className={`rounded px-2 py-2 text-center ${i <= reached ? "bg-rm-blue text-white" : "bg-gray-100 text-gray-500"}`}>{l}</li>
           ))}
         </ol>
       )}

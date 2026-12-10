@@ -86,7 +86,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <input name="postal_code" placeholder="Code postal *" className={inp} required />
               <input name="city" placeholder="Ville *" className={inp} required />
               <label className="col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="is_default" /> Par défaut</label>
-              <button className="col-span-2 rounded bg-gray-900 py-1.5 text-sm text-white">Ajouter</button>
+              <button className="col-span-2 rounded bg-rm-blue py-1.5 text-sm text-white">Ajouter</button>
             </form>
           </details>
         </section>

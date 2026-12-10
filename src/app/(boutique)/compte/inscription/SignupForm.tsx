@@ -70,7 +70,7 @@ export default function SignupForm({ action }: { action: (fd: FormData) => Promi
         <span>J&apos;accepte les <a href="/cgv" target="_blank" className="underline">conditions générales de vente</a> (vente réservée aux professionnels).</span>
       </label>
       <TurnstileField />
-      <button className="w-full rounded bg-gray-900 py-2.5 text-white hover:bg-gray-700">Demander l&apos;ouverture du compte</button>
+      <button className="w-full rounded bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85">Demander l&apos;ouverture du compte</button>
     </form>
   );
 }

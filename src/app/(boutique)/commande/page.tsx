@@ -45,7 +45,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <h2 className="font-semibold mb-2">Livraison</h2>
             <div className="space-y-2">
               {ships.map((a) => (
-                <Link key={a.id} href={`/commande?livraison=${a.id}`} className={`block rounded border p-3 text-sm ${a.id === ship.id ? "border-gray-900 bg-gray-50" : "border-gray-200 hover:bg-gray-50"}`}>
+                <Link key={a.id} href={`/commande?livraison=${a.id}`} className={`block rounded border p-3 text-sm ${a.id === ship.id ? "border-rm-blue bg-gray-50" : "border-gray-200 hover:bg-gray-50"}`}>
                   {a.id === ship.id ? "● " : "○ "}{fmtAddr(a)}
                 </Link>
               ))}
@@ -107,7 +107,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <div className="flex justify-between text-base font-semibold border-t pt-2"><span>Total TTC</span><span>{eur(t.total_ttc)}</span></div>
           </div>
           {t.shipping_ht === null && <p className="mt-3 text-red-600">Livraison non calculable pour cette destination : contactez-nous pour un devis.</p>}
-          <button form="checkout" disabled={blocked} className="mt-4 w-full rounded bg-gray-900 py-2.5 text-white hover:bg-gray-700 disabled:bg-gray-300">
+          <button form="checkout" disabled={blocked} className="mt-4 w-full rounded bg-rm-blue py-2.5 text-white hover:bg-rm-blue/85 disabled:bg-gray-300">
             Commander avec obligation de paiement
           </button>
           <Link href="/panier" className="mt-2 block text-center text-xs underline">Modifier le panier</Link>

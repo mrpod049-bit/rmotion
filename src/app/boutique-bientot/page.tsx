@@ -37,7 +37,7 @@ export default async function ShopComingSoon() {
       <h1 className="text-3xl sm:text-4xl font-semibold mb-6">{t.title}</h1>
       <p className="text-gray-600 text-lg mb-10">{t.body}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <Link href={L("/contact")} className="rounded bg-gray-900 px-6 py-3 text-white hover:bg-gray-700">{t.cta}</Link>
+        <Link href={L("/contact")} className="rounded bg-rm-blue px-6 py-3 text-white hover:bg-rm-blue/85">{t.cta}</Link>
         <Link href={L("/products")} className="rounded border border-gray-300 px-6 py-3 hover:bg-gray-50">{t.back}</Link>
       </div>
     </div>

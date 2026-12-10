@@ -73,7 +73,7 @@ export default async function MachinesPage() {
           <Link href={L("/projet")} className="inline-block border border-gray-300 px-5 py-2.5 rounded hover:border-gray-500 transition-colors">
             {t.machines.helpProject}
           </Link>
-          <Link href={L("/devis")} className="inline-block bg-gray-900 text-white px-5 py-2.5 rounded hover:bg-gray-700 transition-colors">
+          <Link href={L("/devis")} className="inline-block bg-rm-blue text-white px-5 py-2.5 rounded hover:bg-rm-blue/85 transition-colors">
             {t.machines.helpQuote}
           </Link>
         </div>

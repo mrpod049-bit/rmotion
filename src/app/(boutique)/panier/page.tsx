@@ -58,7 +58,7 @@ export default async function CartPage() {
             ) : problems.length > 0 || belowMin ? (
               <button disabled className="w-full rounded bg-gray-300 py-2.5 text-white">Commander</button>
             ) : (
-              <Link href="/commande" className="block w-full rounded bg-gray-900 py-2.5 text-center text-white hover:bg-gray-700">Commander</Link>
+              <Link href="/commande" className="block w-full rounded bg-rm-blue py-2.5 text-center text-white hover:bg-rm-blue/85">Commander</Link>
             )}
           </div>
         </>

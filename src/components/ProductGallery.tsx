@@ -51,7 +51,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
               aria-label={`Voir l'image ${idx + 1}`}
               aria-current={idx === i}
               className={`relative h-16 w-16 rounded border overflow-hidden bg-white transition-colors ${
-                idx === i ? "border-gray-900" : "border-gray-200 hover:border-gray-400"
+                idx === i ? "border-rm-blue" : "border-gray-200 hover:border-gray-400"
               }`}
             >
               <Image src={src} alt="" aria-hidden fill sizes="64px" className="object-contain" />

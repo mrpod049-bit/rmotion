@@ -13,7 +13,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
       <form action={verifyLink}>
         <input type="hidden" name="token" value={sp.token || ""} />
         <input type="hidden" name="next" value={sp.next || "/compte"} />
-        <button className="rounded bg-gray-900 px-8 py-3 text-white hover:bg-gray-700">Se connecter</button>
+        <button className="rounded bg-rm-blue px-8 py-3 text-white hover:bg-rm-blue/85">Se connecter</button>
       </form>
     </div>
   );

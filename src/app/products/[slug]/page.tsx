@@ -260,7 +260,7 @@ export default async function MachinePage({ params }: { params: Promise<{ slug: 
           <div className="flex flex-wrap gap-3 mb-10">
             <Link
               href={L(`/devis?machine=${machine.id}&nom=${encodeURIComponent(machine.name)}`)}
-              className="inline-block bg-gray-900 text-white px-6 py-3 rounded hover:bg-gray-700 transition-colors"
+              className="inline-block bg-rm-blue text-white px-6 py-3 rounded hover:bg-rm-blue/85 transition-colors"
             >
               {t.quoteCta}
             </Link>

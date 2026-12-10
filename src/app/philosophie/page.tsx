@@ -21,9 +21,9 @@ export default async function PhilosophiePage() {
   return (
     <>
       {/* Intro */}
-      <section className="bg-gray-900 text-white">
+      <section className="bg-rm-blue text-white">
         <div className="max-w-3xl mx-auto px-6 py-24">
-          <p className="text-sm uppercase tracking-widest text-gray-400 mb-4">{t.eyebrow}</p>
+          <p className="text-sm uppercase tracking-widest text-rm-on-dark mb-4">{t.eyebrow}</p>
           <h1 className="text-4xl font-semibold leading-tight">{t.h1}</h1>
         </div>
       </section>
