@@ -20,9 +20,9 @@ const fr = {
   home: {
     hero: {
       eyebrow: "Machines laser & CNC pour TPE et PME",
-      title: "Des machines industrielles à la taille de votre atelier.",
+      title: "Machines compétitives, pensées pour votre entreprise.",
       subtitle:
-        "Gravure, découpe, usinage, soudure\u00a0: des machines compactes à prix maîtrisé, livrées, installées et suivies depuis la France.",
+        "Nous concevons et distribuons des machines-outils laser & CNC, conçues par et pour les petites entreprises.",
       priceFrom: "À partir de",
       ctaMachines: "Voir les machines",
       ctaDatasheet: "Demander la fiche technique",
@@ -351,9 +351,9 @@ const en: Dictionary = {
   home: {
     hero: {
       eyebrow: "Laser & CNC machines for small businesses",
-      title: "Industrial machines sized for your workshop.",
+      title: "Competitive machines, designed for your business.",
       subtitle:
-        "Engraving, cutting, machining, welding: compact machines at a controlled price, delivered, installed and supported from France.",
+        "We design and distribute laser & CNC machine tools, built by and for small businesses.",
       priceFrom: "From",
       ctaMachines: "View the machines",
       ctaDatasheet: "Request the datasheet",
