@@ -17,12 +17,26 @@ export const PENDING = {
   workshopAddress: "",
   // Carte fondateur de la section Philosophie (photo 120×150 dans /public).
   founder: null as null | { name: string; photo: string; bio: { fr: string; en: string } },
-  // Visuel du hero : vidéo en boucle (mp4 + poster) ou photo, dans /public ou sur Vercel Blob.
-  heroMedia: null as
-    | null
-    | { type: "video"; src: string; poster: string; alt: { fr: string; en: string } }
-    | { type: "image"; src: string; alt: { fr: string; en: string } },
 };
+
+// Hero : vidéos de démonstration (4:3, sans son, dans /public/videos) et machines
+// présentées à tour de rôle dans le cartouche. Nom, catégorie et prix sont lus en
+// base via le slug ; une machine absente ou non publiée est simplement ignorée.
+// Chaque machine reste affichée le temps d'une lecture de sa vidéo, rejouée si besoin
+// pour atteindre HERO_MIN_SLIDE_SECONDS (le clip laser de 3,6 s passe donc deux fois).
+export const HERO_MIN_SLIDE_SECONDS = 6;
+export const HERO_VIDEOS = {
+  cn: { src: "/videos/hero-cn.mp4", poster: "/videos/hero-cn.jpg" },
+  laser: { src: "/videos/hero-laser.mp4", poster: "/videos/hero-laser.jpg" },
+} as const;
+export type HeroVideoKey = keyof typeof HERO_VIDEOS;
+
+export const HERO_SLIDES: { slug: string; video: HeroVideoKey }[] = [
+  { slug: "mcs-series", video: "cn" },
+  { slug: "ol-series", video: "laser" },
+  { slug: "bcl-series", video: "laser" },
+  { slug: "new-slc-series", video: "laser" },
+];
 
 // Nombre minimal de questions avec réponse pour afficher la FAQ de l'accueil
 // (et son lien dans le pied de page).

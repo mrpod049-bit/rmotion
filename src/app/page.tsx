@@ -3,6 +3,7 @@ import Image from "next/image";
 import FicheTechniqueButton from "@/components/FicheTechniqueButton";
 import HomeProductCard from "@/components/home/HomeProductCard";
 import ShopSignup from "@/components/home/ShopSignup";
+import HeroShowcase, { type HeroSlide } from "@/components/home/HeroShowcase";
 import {
   BoxIcon,
   CheckIcon,
@@ -17,7 +18,8 @@ import {
 } from "@/components/home/ui";
 import { getMachines, type CatalogMachine } from "@/lib/catalog";
 import { faqItems, faqVisible, formatEuro, whyItems } from "@/lib/landing";
-import { CONTACT, PENDING } from "@/lib/site-info";
+import { preload } from "react-dom";
+import { CONTACT, HERO_SLIDES, HERO_VIDEOS, PENDING } from "@/lib/site-info";
 import { getLocale } from "@/i18n/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizeHref, type Locale } from "@/i18n/config";
@@ -39,6 +41,16 @@ export default async function HomePage() {
     .filter((m) => formatEuro(m.price_range, locale))
     .reduce<CatalogMachine | null>((min, m) => (!min || Number(m.price_range) < Number(min.price_range) ? m : min), null);
   const minPrice = cheapest ? formatEuro(cheapest.price_range, locale) : null;
+
+  // Machines du cartouche du hero (ordre de HERO_SLIDES), avec leur prix en base.
+  const heroSlides: HeroSlide[] = HERO_SLIDES.flatMap(({ slug, video }) => {
+    const m = machines.find((x) => x.slug === slug);
+    const price = m ? formatEuro(m.price_range, locale) : null;
+    return m && price ? [{ video, href: L(`/products/${m.slug}`), name: m.name, category: m.category, price }] : [];
+  });
+  if (heroSlides.length > 0) {
+    preload(HERO_VIDEOS[heroSlides[0].video as keyof typeof HERO_VIDEOS].poster, { as: "image", fetchPriority: "high" });
+  }
   const priceLabels = { priceFrom: t.priceFrom, priceSuffix: t.priceSuffix, details: t.details };
 
   const why = whyItems(d);
@@ -81,22 +93,35 @@ export default async function HomePage() {
           </div>
 
           <div className="flex-[1_1_520px] min-w-0 relative">
-            {/* Visuel : vidéo en boucle à venir (PENDING.heroMedia). En attendant, cadre neutre sans contenu. */}
-            <div className="rm-grid-dark relative aspect-[4/3] rounded-[10px] border border-white/15 overflow-hidden">
-              <HeroMedia locale={locale} />
-            </div>
-            {cheapest && minPrice && (
-              <Link
-                href={L(`/products/${cheapest.slug}`)}
-                className="absolute left-5 -bottom-[26px] rounded-lg bg-white px-[18px] py-3.5 text-rm-navy shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:text-rm-accent transition-colors"
-              >
-                <span className="block text-xs text-rm-muted">
-                  {cheapest.name} · {cheapest.category}
-                </span>
-                <span className="block font-display font-bold text-[22px] leading-tight">
-                  {t.priceFrom}{"\u00a0"}{minPrice}{"\u00a0"}{t.priceSuffix}
-                </span>
-              </Link>
+            {heroSlides.length > 0 ? (
+              <HeroShowcase
+                slides={heroSlides}
+                videos={HERO_VIDEOS}
+                labels={{
+                  priceFrom: t.priceFrom,
+                  priceSuffix: t.priceSuffix,
+                  pause: t.hero.videoPause,
+                  play: t.hero.videoPlay,
+                }}
+              />
+            ) : (
+              <>
+                {/* Repli si aucune machine du cartouche n'est publiée : cadre neutre + machine la moins chère. */}
+                <div className="rm-grid-dark aspect-[4/3] rounded-[10px] border border-white/15" />
+                {cheapest && minPrice && (
+                  <Link
+                    href={L(`/products/${cheapest.slug}`)}
+                    className="absolute left-5 -bottom-[26px] rounded-lg bg-white px-[18px] py-3.5 text-rm-navy shadow-[0_12px_32px_rgba(0,0,0,.28)] hover:text-rm-accent transition-colors"
+                  >
+                    <span className="block text-xs text-rm-muted">
+                      {cheapest.name} · {cheapest.category}
+                    </span>
+                    <span className="block font-display font-bold text-[22px] leading-tight">
+                      {t.priceFrom}{"\u00a0"}{minPrice}{"\u00a0"}{t.priceSuffix}
+                    </span>
+                  </Link>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -315,32 +340,3 @@ function MachineGrid({
   );
 }
 
-// Visuel du hero. Rien tant que PENDING.heroMedia est vide (cadre neutre seul).
-function HeroMedia({ locale }: { locale: Locale }) {
-  const media = PENDING.heroMedia;
-  if (!media) return null;
-  if (media.type === "video") {
-    return (
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        src={media.src}
-        poster={media.poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-label={media.alt[locale]}
-      />
-    );
-  }
-  return (
-    <Image
-      src={media.src}
-      alt={media.alt[locale]}
-      fill
-      priority
-      sizes="(max-width: 1100px) 100vw, 560px"
-      className="object-cover"
-    />
-  );
-}

@@ -40,3 +40,5 @@ export const PhoneIcon = (p: IconProps) => (
 export const MailIcon = (p: IconProps) => <Svg {...p} d="M4 5h16v14H4z M4 6l8 7 8-7" />;
 export const CheckIcon = (p: IconProps) => <Svg {...p} d="M20 6L9 17l-5-5" />;
 export const ChevronIcon = (p: IconProps) => <Svg {...p} d="M6 9l6 6 6-6" />;
+export const PauseIcon = (p: IconProps) => <Svg {...p} d="M9 5v14 M15 5v14" />;
+export const PlayIcon = (p: IconProps) => <Svg {...p} d="M8 5l11 7-11 7V5z" />;
