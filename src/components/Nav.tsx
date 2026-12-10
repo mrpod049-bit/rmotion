@@ -49,7 +49,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
       <div className="space-y-3">
         {groups.map((g) => (
           <div key={g.category}>
-            <div className="text-xs font-normal uppercase tracking-wide text-rm-muted mb-1.5">{g.category}</div>
+            <div className="text-xs font-normal uppercase tracking-wide text-black mb-1.5">{g.category}</div>
             <ul className="space-y-1.5">
               {g.items.map((p) => (
                 <li key={p.slug}>
@@ -227,7 +227,7 @@ export default function Nav({ products = [] }: { products?: NavProduct[] }) {
                   </Link>
                   {grp.groups.map((g) => (
                     <div key={g.category}>
-                      <div className="pl-14 pr-6 pt-2 pb-1 text-xs font-normal uppercase tracking-wide text-rm-muted">
+                      <div className="pl-14 pr-6 pt-2 pb-1 text-xs font-normal uppercase tracking-wide text-black">
                         {g.category}
                       </div>
                       {g.items.map((p) => (
