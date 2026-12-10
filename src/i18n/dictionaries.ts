@@ -34,8 +34,8 @@ const fr = {
     details: "Détails →",
     trust: [
       { title: "Garantie 1\u00a0an", text: "Sur toutes nos machines, hors pièces d'usure." },
-      { title: "Pièces en stock en France", text: "Pièces critiques disponibles sous 48\u00a0h." },
-      { title: "Un technicien joignable", text: "En semaine de 8\u00a0h à 18\u00a0h, avec télédépannage." },
+      { title: "Service après-vente français", text: "Disponibilité pièces détachées en 48\u00a0h" },
+      { title: "Assistance technique française", text: "Joignable du lundi au vendredi de 8\u00a0h à 18\u00a0h" },
     ],
     range: {
       cncTitle: "Usinage, fraisage et tournage",
@@ -359,8 +359,8 @@ const en: Dictionary = {
     details: "Details →",
     trust: [
       { title: "1-year warranty", text: "On all our machines, excluding wear parts." },
-      { title: "Parts in stock in France", text: "Critical parts available within 48 hours." },
-      { title: "A technician you can reach", text: "Weekdays from 8\u00a0am to 6\u00a0pm, with remote troubleshooting." },
+      { title: "French after-sales service", text: "Spare parts available within 48 hours" },
+      { title: "French technical support", text: "Available Monday to Friday, 8\u00a0am to 6\u00a0pm" },
     ],
     range: {
       cncTitle: "Machining, milling and turning",
