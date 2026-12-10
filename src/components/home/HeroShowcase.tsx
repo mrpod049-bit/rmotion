@@ -154,6 +154,11 @@ export default function HeroShowcase({ videos, labels }: Props) {
             }}
           />
         ))}
+        {/* Ombrage du quart supérieur (fond marine dégradé vers la transparence). */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-rm-night/75 to-transparent"
+        />
         <button
           type="button"
           onClick={() => setChoice(!playing)}
