@@ -12,7 +12,7 @@ export const CONTACT = {
 // dépend n'est PAS affiché : aucun texte provisoire ne part en production.
 export const PENDING = {
   // Ville de l'atelier : active la ligne « Démonstration possible… » et la FAQ « voir une machine ».
-  workshopCity: "",
+  workshopCity: "Brissac Loire Aubance",
   // Adresse complète de l'atelier (pied de page).
   workshopAddress: "",
   // Carte fondateur de la section Philosophie (photo 120×150 dans /public).
