@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublicAvailability, getPublishedProduct, MATERIAL_GROUPS } from "@/lib/shop/catalog";
+import { parseSelection, selectionParams, variantMatches } from "@/lib/shop/facets";
 import { eur } from "@/lib/shop/core";
 import { getCurrentUser } from "@/lib/shop/auth";
 import { netPrice } from "@/lib/shop/pricing";
@@ -21,7 +22,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function ToolProductPage({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | undefined>> }) {
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export default async function ToolProductPage({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { slug } = await params;
   const sp = await searchParams;
   const d = await getPublishedProduct(slug);
@@ -29,21 +32,30 @@ export default async function ToolProductPage({ params, searchParams }: { params
   const { product: p, variants, compatible } = d;
   const [avail, user] = await Promise.all([getPublicAvailability(variants.map((v) => v.id)), getCurrentUser()]);
   const discount = user?.status === "approved" ? user.discount_pct : 0;
-  const attrKeys = Array.from(new Set(variants.flatMap((v) => Object.keys(v.attributes || {}))));
-  const added = variants.find((v) => String(v.id) === sp.ajoute);
+  const added = variants.find((v) => String(v.id) === one(sp.ajoute));
+  const err = one(sp.err);
+
+  // Filtres cochés dans le catalogue (transmis dans l'URL) : seules les références
+  // qui y répondent sont listées. Si aucune ne répond (URL périmée), on montre tout.
+  const selection = parseSelection(sp);
+  const matching = variants.filter((v) => variantMatches(v, selection));
+  const filtered = selectionParams(selection, "variants").length > 0 && matching.length > 0 && matching.length < variants.length;
+  const rows = filtered ? matching : variants;
+  const attrKeys = Array.from(new Set(rows.flatMap((v) => Object.keys(v.attributes || {}))));
+  const backQuery = new URLSearchParams([["cat", p.category_slug ?? ""], ...selectionParams(selection)]).toString();
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">
       <nav className="mb-4 text-sm text-gray-500">
         <Link href="/outils" className="hover:underline">Outils</Link>
-        {p.category_slug && <> / <Link href={`/outils?cat=${p.category_slug}`} className="hover:underline">{p.category_name}</Link></>}
+        {p.category_slug && <> / <Link href={`/outils?${backQuery}`} className="hover:underline">{p.category_name}</Link></>}
       </nav>
       {added && (
         <div className="mb-6 flex flex-wrap items-center gap-3 border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
           {added.sku} ajouté au panier. <Link href="/panier" className="font-normal underline">Voir le panier</Link>
         </div>
       )}
-      {sp.err && <div className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{sp.err}</div>}
+      {err && <div className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{err}</div>}
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] mb-10">
         <div className="relative aspect-square border border-gray-200 bg-white">
@@ -66,6 +78,12 @@ export default async function ToolProductPage({ params, searchParams }: { params
       </div>
 
       <h2 className="text-lg font-normal mb-3 text-rm-blue">Références disponibles</h2>
+      {filtered && (
+        <p className="mb-3 text-sm text-gray-500">
+          {rows.length} {rows.length > 1 ? "références" : "référence"} sur {variants.length} {rows.length > 1 ? "correspondent" : "correspond"} à vos filtres —{" "}
+          <Link href={`/outils/${p.slug}`} scroll={false} className="underline">afficher toutes les références</Link>
+        </p>
+      )}
       <div className="overflow-x-auto border border-gray-200">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-left text-gray-500 [&_th]:font-normal">
@@ -77,7 +95,7 @@ export default async function ToolProductPage({ params, searchParams }: { params
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {variants.map((v) => {
+            {rows.map((v) => {
               const a = avail[v.id] ?? 0;
               const price = netPrice(v.price_ht, discount);
               return (

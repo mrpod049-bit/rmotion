@@ -48,26 +48,14 @@ export const getCategories = unstable_cache(
   ["shop-categories"], { revalidate: 3600, tags: [SHOP_TAGS.catalog] }
 );
 
-export const listPublishedProducts = unstable_cache(
-  async (categorySlug: string | null, q: string | null, material: string | null): Promise<ProductCard[]> => {
+/** Recherche texte dans tout le catalogue (barre de recherche, hors catégorie). */
+export const searchPublishedProducts = unstable_cache(
+  async (q: string): Promise<ProductCard[]> => {
     const where = ["p.published", "v.active"];
-    const args: unknown[] = [];
-    if (categorySlug) {
-      args.push(categorySlug);
-      // inclut les sous-catégories directes
-      where.push(`(c.slug = $${args.length} OR c.parent_id = (SELECT id FROM shop_categories WHERE slug = $${args.length}))`);
-    }
-    if (q) {
-      args.push(`%${q.toLowerCase().replace(/\s+/g, "%")}%`);
-      const i = args.length;
-      where.push(`(LOWER(p.name) LIKE $${i} OR LOWER(COALESCE(p.brand,'')) LIKE $${i} OR LOWER(v.sku) LIKE $${i}
-                  OR LOWER(COALESCE(v.iso_code,'')) LIKE $${i} OR LOWER(COALESCE(v.label,'')) LIKE $${i}
-                  OR LOWER(COALESCE(v.grade,'')) LIKE $${i})`);
-    }
-    if (material && /^[PMKNSH]$/.test(material)) {
-      args.push(material);
-      where.push(`POSITION($${args.length} IN COALESCE(v.material_groups,'')) > 0`);
-    }
+    const args: unknown[] = [`%${q.toLowerCase().replace(/\s+/g, "%")}%`];
+    where.push(`(LOWER(p.name) LIKE $1 OR LOWER(COALESCE(p.brand,'')) LIKE $1 OR LOWER(v.sku) LIKE $1
+                OR LOWER(COALESCE(v.iso_code,'')) LIKE $1 OR LOWER(COALESCE(v.label,'')) LIKE $1
+                OR LOWER(COALESCE(v.grade,'')) LIKE $1)`);
     const r = await pool.query(
       `SELECT p.*, c.name AS category_name, c.slug AS category_slug,
               MIN(v.price_ht)::float AS min_price, COUNT(DISTINCT v.id)::int AS variant_count
@@ -82,7 +70,52 @@ export const listPublishedProducts = unstable_cache(
     );
     return r.rows;
   },
-  ["shop-products"], { revalidate: 3600, tags: [SHOP_TAGS.catalog] }
+  ["shop-search"], { revalidate: 3600, tags: [SHOP_TAGS.catalog] }
+);
+
+export type CatalogVariant = {
+  id: number; sku: string; iso_code: string | null; label: string | null; grade: string | null;
+  material_groups: string | null; attributes: Record<string, string>; price_ht: number;
+};
+export type CatalogProduct = Pick<Product, "id" | "name" | "slug" | "brand" | "images" | "specs" | "category_name" | "category_slug"> & {
+  variants: CatalogVariant[];
+};
+
+/** Produits publiés d'une catégorie (et de ses sous-catégories directes) avec leurs déclinaisons actives : base des filtres. */
+export const getCategoryCatalog = unstable_cache(
+  async (categorySlug: string): Promise<CatalogProduct[]> => {
+    const r = await pool.query(
+      `SELECT p.id, p.name, p.slug, p.brand, p.images, p.specs, c.name AS category_name, c.slug AS category_slug,
+              json_agg(json_build_object(
+                'id', v.id, 'sku', v.sku, 'iso_code', v.iso_code, 'label', v.label, 'grade', v.grade,
+                'material_groups', v.material_groups, 'attributes', v.attributes, 'price_ht', v.price_ht::float
+              ) ORDER BY v.position, v.sku) AS variants
+       FROM shop_products p
+       JOIN shop_categories c ON c.id = p.category_id
+       JOIN shop_variants v ON v.product_id = p.id AND v.active
+       WHERE p.published
+         AND (c.slug = $1 OR c.parent_id = (SELECT id FROM shop_categories WHERE slug = $1))
+       GROUP BY p.id, c.name, c.slug
+       ORDER BY c.name, p.name`,
+      [categorySlug]
+    );
+    return r.rows;
+  },
+  ["shop-category-catalog"], { revalidate: 3600, tags: [SHOP_TAGS.catalog] }
+);
+
+/** Nombre de produits publiés (avec au moins une déclinaison active) par catégorie. */
+export const getCategoryProductCounts = unstable_cache(
+  async (): Promise<Record<number, number>> => {
+    const r = await pool.query(
+      `SELECT p.category_id, COUNT(*)::int AS n FROM shop_products p
+       WHERE p.published AND p.category_id IS NOT NULL
+         AND EXISTS (SELECT 1 FROM shop_variants v WHERE v.product_id = p.id AND v.active)
+       GROUP BY p.category_id`
+    );
+    return Object.fromEntries(r.rows.map((x) => [x.category_id, x.n]));
+  },
+  ["shop-category-counts"], { revalidate: 3600, tags: [SHOP_TAGS.catalog] }
 );
 
 export const getPublishedProduct = unstable_cache(
