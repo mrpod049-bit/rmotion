@@ -2,15 +2,16 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import {
-  getCategories, getCategoryCatalog, getCategoryProductCounts, searchPublishedProducts, MATERIAL_GROUPS,
+  getCategories, getCategoryCatalog, getCategoryProductCounts, searchPublishedProducts,
 } from "@/lib/shop/catalog";
 import {
-  filterByText, filterCatalog, parseSelection, selectionParams, selectionSize, toggleValue,
+  filterByText, filterCatalog, parseSelection, selectionParams, selectionSize,
   type Facet, type Selection,
 } from "@/lib/shop/facets";
 import { eur } from "@/lib/shop/core";
 import { getCurrentUser } from "@/lib/shop/auth";
 import { netPrice } from "@/lib/shop/pricing";
+import FilterBar from "./FilterBar";
 
 export const metadata: Metadata = {
   title: "Outils de coupe — plaquettes, fraises, forets",
@@ -76,10 +77,8 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
   const productCount = (id: number) =>
     (counts[id] ?? 0) + categories.filter((c) => c.parent_id === id).reduce((n, c) => n + (counts[c.id] ?? 0), 0);
 
-  const filters = <FacetFilters facets={facets} selection={selection} hrefFor={hrefFor} />;
-
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10 grid gap-8 md:grid-cols-[240px_1fr]">
+    <div className="max-w-6xl mx-auto px-6 py-10 grid gap-8 md:grid-cols-[220px_1fr]">
       <aside className="min-w-0 space-y-6 text-sm">
         <div>
           <h2 className="mb-2 font-normal text-rm-blue">Catégories</h2>
@@ -96,19 +95,6 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
             ))}
           </ul>
         </div>
-        {facets.length > 0 && (
-          <>
-            {/* Mobile : filtres repliables ; ordinateur : toujours visibles */}
-            <details className="border border-gray-200 md:hidden" open={active > 0}>
-              <summary className="cursor-pointer px-3 py-2 text-rm-blue">Filtrer{active > 0 && ` (${active})`}</summary>
-              <div className="border-t border-gray-200 px-3 py-3">{filters}</div>
-            </details>
-            <div className="hidden md:block">
-              <h2 className="mb-3 font-normal text-rm-blue">Filtrer</h2>
-              {filters}
-            </div>
-          </>
-        )}
         {!user && (
           <div className="border border-gray-200 p-3 text-xs text-gray-600">
             Boutique réservée aux professionnels. <Link href="/compte/inscription" className="underline">Ouvrir un compte</Link> pour commander et bénéficier de vos conditions.
@@ -137,18 +123,7 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
           </div>
         ) : (
           <>
-            {active > 0 && (
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                {facets.flatMap((f) => f.values.filter((v) => v.selected).map((v) => (
-                  <Link key={`${f.id}=${v.value}`} href={hrefFor(toggleValue(selection, f.id, v.value))} scroll={false}
-                    className="border border-gray-300 px-2 py-1 text-gray-700 hover:border-rm-blue hover:text-rm-blue">
-                    {f.label} : {f.kind === "mat" ? `${v.value} — ${MATERIAL_GROUPS[v.value]?.label ?? v.value}` : v.value} <span aria-hidden>✕</span>
-                    <span className="sr-only">(retirer ce filtre)</span>
-                  </Link>
-                )))}
-                <Link href={hrefFor(new Map())} scroll={false} className="px-1 text-gray-500 underline">Tout effacer</Link>
-              </div>
-            )}
+            {current && facets.length > 0 && <FilterBar key={`${current.slug}|${q ?? ""}`} facets={facets} cat={current.slug} q={q} />}
             {current && cards.length > 0 && <p className="mb-4 text-sm text-gray-500">{plural(cards.length, "produit")}</p>}
             {cards.length === 0 ? (
               <p className="text-gray-500">
@@ -177,52 +152,6 @@ export default async function ToolsCatalog({ searchParams }: { searchParams: SP 
           </>
         )}
       </section>
-    </div>
-  );
-}
-
-/** Filtres de la catégorie : une liste de cases par caractéristique, avec le nombre de produits correspondants. */
-function FacetFilters({ facets, selection, hrefFor }: {
-  facets: Facet[]; selection: Selection; hrefFor: (sel: Selection) => string;
-}) {
-  return (
-    <div className="space-y-5">
-      {facets.map((f) => (
-        <div key={f.id}>
-          <h3 className="mb-1.5 text-sm font-normal text-rm-blue">{f.label}</h3>
-          <ul className={`space-y-1 ${f.values.length > 8 ? "max-h-52 overflow-y-auto pr-1" : ""}`}>
-            {f.values.map((v) => {
-              const disabled = v.count === 0 && !v.selected;
-              const content = (
-                <>
-                  <span aria-hidden className={`mt-0.5 inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center border ${v.selected ? "border-rm-blue bg-rm-blue text-white" : "border-gray-400 bg-white"}`}>
-                    {v.selected && (
-                      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 6.5 5 9l5-6" /></svg>
-                    )}
-                  </span>
-                  {f.kind === "mat" && (
-                    <span className={`px-1 text-[10px] leading-4 text-white ${MATERIAL_GROUPS[v.value]?.color ?? "bg-gray-400"}`}>{v.value}</span>
-                  )}
-                  <span className="min-w-0 flex-1 break-words">{f.kind === "mat" ? (MATERIAL_GROUPS[v.value]?.label ?? v.value) : v.value}</span>
-                  <span className="text-xs text-gray-400">{v.count}</span>
-                </>
-              );
-              return (
-                <li key={v.value}>
-                  {disabled ? (
-                    <span className="flex items-start gap-2 text-gray-400 opacity-50" aria-disabled>{content}</span>
-                  ) : (
-                    <Link href={hrefFor(toggleValue(selection, f.id, v.value))} scroll={false} role="checkbox" aria-checked={v.selected}
-                      className={`flex items-start gap-2 ${v.selected ? "text-rm-blue" : "text-gray-700 hover:text-rm-blue"}`}>
-                      {content}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
     </div>
   );
 }

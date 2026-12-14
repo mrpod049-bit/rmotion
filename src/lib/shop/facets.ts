@@ -12,7 +12,8 @@
 // Le nombre affiché à côté d'une valeur = nombre de produits obtenus en la cochant
 // (les autres filtres restant tels quels).
 //
-// Fichier sans dépendance : partagé par la liste (/outils) et la fiche produit.
+// Fichier sans dépendance : partagé par la liste (/outils), la barre de filtres
+// (composant navigateur) et la fiche produit.
 
 export type FacetVariant = {
   grade: string | null;
@@ -31,6 +32,16 @@ export type Facet = { id: string; kind: FacetKind; label: string; values: FacetV
 export type Selection = Map<string, Set<string>>;
 
 export const MATERIAL_ORDER = ["P", "M", "K", "N", "S", "H"];
+
+/** Groupes de matières ISO 513 : libellé et couleur normalisée. */
+export const MATERIAL_GROUPS: Record<string, { label: string; color: string }> = {
+  P: { label: "Acier", color: "bg-blue-600" },
+  M: { label: "Inox", color: "bg-yellow-500" },
+  K: { label: "Fonte", color: "bg-red-600" },
+  N: { label: "Non ferreux / alu", color: "bg-green-600" },
+  S: { label: "Superalliages / titane", color: "bg-orange-500" },
+  H: { label: "Matériaux trempés", color: "bg-gray-500" },
+};
 const MAT_ID = "mat";
 const GRADE_ID = "nuance";
 const SPEC_PREFIX = "s.";

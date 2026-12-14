@@ -32,14 +32,8 @@ const numVariant = (v: Record<string, unknown>): Variant => ({
   cost_price: v.cost_price == null ? null : Number(v.cost_price),
 });
 
-export const MATERIAL_GROUPS: Record<string, { label: string; color: string }> = {
-  P: { label: "Acier", color: "bg-blue-600" },
-  M: { label: "Inox", color: "bg-yellow-500" },
-  K: { label: "Fonte", color: "bg-red-600" },
-  N: { label: "Non ferreux / alu", color: "bg-green-600" },
-  S: { label: "Superalliages / titane", color: "bg-orange-500" },
-  H: { label: "Matériaux trempés", color: "bg-gray-500" },
-};
+// Groupes matières ISO : définis dans facets.ts (utilisable aussi côté navigateur).
+export { MATERIAL_GROUPS } from "./facets";
 
 // ─── Public (cache) ──────────────────────────────────────────────────────
 export const getCategories = unstable_cache(
