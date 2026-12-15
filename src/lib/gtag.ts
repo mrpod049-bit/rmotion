@@ -13,6 +13,7 @@ export const GADS_CONVERSIONS = {
   devis: "AW-18425010143/v1riCL2wvPAcEN-v3dFE", // action "Demande de devis" (pondérée 25)
   newsletter: "AW-18425010143/sjQLCLn_u_AcEN-v3dFE", // action "Inscription newsletter"
   fiche_technique: "AW-18425010143/OSQECP3ds_AcEN-v3dFE", // action "Demande de fiche technique"
+  contact: "AW-18425010143/w3WhCNCujs0dEN-v3dFE", // action "Formulaire contact (site)" (pondérée 10)
 } as const;
 
 type GadsConversion = keyof typeof GADS_CONVERSIONS;

@@ -6,6 +6,7 @@ import Turnstile, { turnstileEnabled } from "@/components/Turnstile";
 import { localeFromPathname } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pixelTrack } from "@/lib/pixel";
+import { gtagConversion } from "@/lib/gtag";
 
 export default function ContactPage() {
   const locale = localeFromPathname(usePathname());
@@ -32,6 +33,7 @@ export default function ContactPage() {
     if (res.ok) {
       setDone(true);
       pixelTrack("Contact");
+      gtagConversion("contact", { value: 10.0, currency: "EUR" });
     } else setError(t.error);
   };
 
