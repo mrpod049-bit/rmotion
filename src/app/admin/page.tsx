@@ -1,5 +1,6 @@
 import pool from "@/lib/db";
 import DeleteButton from "./DeleteButton";
+import { leadSource, type LeadAttribution } from "@/lib/lead-source";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin", robots: { index: false, follow: false } };
@@ -7,11 +8,14 @@ export const metadata = { title: "Admin", robots: { index: false, follow: false 
 async function getData() {
   const devis = await pool.query(
     `SELECT id, nom, societe, email, telephone, machine_name, message, created_at,
-            gclid, utm_source, utm_medium, utm_campaign, utm_term
+            gclid, gbraid, wbraid, fbclid, utm_source, utm_medium, utm_campaign, utm_term,
+            landing_page, referrer
      FROM devis_requests ORDER BY created_at DESC`
   );
   const contacts = await pool.query(
-    `SELECT id, nom, email, sujet, message, created_at
+    `SELECT id, nom, email, sujet, message, created_at,
+            gclid, gbraid, wbraid, fbclid, utm_source, utm_medium, utm_campaign, utm_term,
+            landing_page, referrer
      FROM contacts ORDER BY created_at DESC`
   );
   const newsletter = await pool.query(
@@ -24,7 +28,8 @@ async function getData() {
   );
   const ftRequests = await pool.query(
     `SELECT id, email, nom, machine_name, machine_slug, created_at,
-            gclid, utm_source, utm_medium, utm_campaign, utm_term
+            gclid, utm_source, utm_medium, utm_campaign, utm_term,
+            landing_page, referrer
      FROM ft_requests ORDER BY created_at DESC`
   );
   return {
@@ -42,22 +47,10 @@ function fmt(d: Date) {
   });
 }
 
-type DevisRow = {
-  gclid?: string | null; utm_source?: string | null; utm_medium?: string | null;
-  utm_campaign?: string | null; utm_term?: string | null;
-};
-
-// Résume l'origine d'un lead : clic payant Google (gclid), campagne UTM, ou direct.
-function sourceInfo(r: DevisRow): { label: string; detail: string; paid: boolean } {
-  if (r.gclid) {
-    const detail = [r.utm_campaign, r.utm_term].filter(Boolean).join(" · ");
-    return { label: "Google Ads", detail: detail || "clic payant", paid: true };
-  }
-  if (r.utm_source) {
-    const detail = [r.utm_medium, r.utm_campaign].filter(Boolean).join(" · ");
-    return { label: r.utm_source, detail, paid: false };
-  }
-  return { label: "Direct / Organique", detail: "", paid: false };
+// Origine d'un lead : clic Google Ads / Meta, campagne UTM, référent (Google
+// naturel, site…) ou direct. Logique partagée avec les e-mails (lib/lead-source).
+function sourceInfo(r: LeadAttribution): { label: string; detail: string; paid: boolean } {
+  return leadSource(r);
 }
 
 // Libellé lisible pour l'origine d'un inscrit newsletter (popup site issu de Meta).
@@ -189,11 +182,16 @@ export default async function AdminPage() {
               <RequestCard
                 key={i}
                 date={r.created_at}
+                badge={(() => {
+                  const s = sourceInfo(r);
+                  return <SourceBadge label={s.label} detail={s.detail} paid={s.paid} />;
+                })()}
                 del={<DeleteButton table="contacts" id={r.id} label={r.email} />}
                 fields={[
                   { label: "Nom", value: r.nom },
                   { label: "Email", value: r.email ? email(r.email) : null },
                   { label: "Sujet", value: r.sujet },
+                  { label: "Page d'arrivée", value: r.landing_page },
                 ]}
                 message={r.message}
               />

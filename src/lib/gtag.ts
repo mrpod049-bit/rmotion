@@ -84,9 +84,21 @@ export function updateGtagConsent(granted: boolean): void {
 
 // Déclenche une conversion. gtag choisit seul un ping complet (consenti) ou
 // modélisé/anonyme (refusé). No-op si le libellé n'est pas encore configuré.
-export function gtagConversion(name: GadsConversion, params?: Record<string, unknown>): void {
+// `userData` (optionnel) = conversions avancées : l'e-mail saisi est transmis à
+// gtag, qui le hache (SHA-256) dans le navigateur avant envoi ; Google s'en sert
+// pour rattacher la conversion au clic sur l'annonce quand le gclid est perdu.
+// Google ne l'utilise que si le visiteur a accordé le consentement publicitaire
+// (ad_user_data), conformément au Consent Mode v2.
+export function gtagConversion(
+  name: GadsConversion,
+  params?: Record<string, unknown>,
+  userData?: { email?: string | null },
+): void {
   if (typeof window === "undefined") return;
   const sendTo = GADS_CONVERSIONS[name];
   if (!sendTo) return;
-  ensureGtag()("event", "conversion", { send_to: sendTo, ...params });
+  const gtag = ensureGtag();
+  const email = userData?.email?.trim().toLowerCase();
+  if (email) gtag("set", "user_data", { email });
+  gtag("event", "conversion", { send_to: sendTo, ...params });
 }

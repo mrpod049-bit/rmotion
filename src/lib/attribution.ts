@@ -1,4 +1,4 @@
-// Attribution « first-touch » des leads web : capture le gclid et les
+// Attribution des leads web (origine du visiteur) : capture le gclid et les
 // paramètres de campagne (utm_*) à l'arrivée du visiteur et les conserve
 // (localStorage) le temps qu'il navigue jusqu'au formulaire de devis.
 // Donnée first-party : elle ne quitte le navigateur qu'au moment où le
@@ -20,22 +20,45 @@ const PARAMS = [
   "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
 ] as const;
 
-// À appeler une fois au chargement. First-touch : ne réécrit jamais une
-// attribution déjà mémorisée, et n'enregistre rien pour une visite directe.
+// Référent externe uniquement (une navigation interne au site n'est pas une origine).
+function externalReferrer(): string {
+  const ref = document.referrer || "";
+  if (!ref) return "";
+  try {
+    const host = new URL(ref).hostname.replace(/^www\./, "");
+    const self = window.location.hostname.replace(/^www\./, "");
+    return host === self ? "" : ref.slice(0, 300);
+  } catch {
+    return "";
+  }
+}
+
+// À appeler une fois au chargement.
+// - Arrivée avec un identifiant de clic / des UTM (pub, campagne) : on mémorise,
+//   en remplaçant l'origine connue — le dernier clic publicitaire est celui que
+//   Google Ads / Meta attribuent, et le gclid le plus récent est le seul valable
+//   pour réimporter une vente.
+// - Arrivée sans paramètre (Google naturel, site référent, direct) : mémorisée
+//   seulement si aucune origine n'est encore connue (on n'écrase jamais un clic
+//   publicitaire par une visite naturelle).
 export function captureAttribution(): void {
   if (typeof window === "undefined") return;
   try {
-    if (localStorage.getItem(KEY)) return; // origine déjà connue
     const url = new URL(window.location.href);
     const attr: Attribution = {};
-    let hasAny = false;
+    let hasParams = false;
     for (const p of PARAMS) {
       const v = url.searchParams.get(p);
-      if (v) { (attr as Record<string, string>)[p] = v.slice(0, 300); hasAny = true; }
+      if (v) { (attr as Record<string, string>)[p] = v.slice(0, 300); hasParams = true; }
     }
-    if (!hasAny) return; // visite directe / organique : rien à retenir
+    const ref = externalReferrer();
+    if (!hasParams) {
+      if (localStorage.getItem(KEY)) return; // origine déjà connue
+      // Rechargement / navigation interne sans origine connue : rien à apprendre.
+      if (!ref && document.referrer) return;
+    }
     attr.landing_page = url.pathname.slice(0, 300);
-    attr.referrer = (document.referrer || "").slice(0, 300);
+    attr.referrer = ref;
     localStorage.setItem(KEY, JSON.stringify(attr));
   } catch {
     /* localStorage indisponible (mode privé, etc.) : on ignore silencieusement */

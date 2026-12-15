@@ -107,7 +107,7 @@ export default function FicheTechniqueButton({
     setSending(false);
     if (res && res.ok) {
       setDone(true);
-      gtagConversion("fiche_technique", { value: 5.0, currency: "EUR" });
+      gtagConversion("fiche_technique", { value: 5.0, currency: "EUR" }, { email: value });
       pixelTrack("Lead", { source: "fiche_technique", content_name: target.name });
     } else {
       setError(t.error);

@@ -7,6 +7,7 @@ import { localeFromPathname } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pixelTrack } from "@/lib/pixel";
 import { gtagConversion } from "@/lib/gtag";
+import { getAttribution } from "@/lib/attribution";
 
 export default function ContactPage() {
   const locale = localeFromPathname(usePathname());
@@ -27,13 +28,13 @@ export default function ContactPage() {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, locale, turnstileToken: captchaToken }),
+      body: JSON.stringify({ ...form, locale, attribution: getAttribution(), turnstileToken: captchaToken }),
     });
     setSending(false);
     if (res.ok) {
       setDone(true);
       pixelTrack("Contact");
-      gtagConversion("contact", { value: 10.0, currency: "EUR" });
+      gtagConversion("contact", { value: 10.0, currency: "EUR" }, { email: form.email });
     } else setError(t.error);
   };
 

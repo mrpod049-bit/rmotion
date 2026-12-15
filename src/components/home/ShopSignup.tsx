@@ -48,7 +48,7 @@ export default function ShopSignup({ locale }: { locale: Locale }) {
         localStorage.setItem(DONE, "1"); // plus de popup newsletter pour ce visiteur
       } catch {}
       pixelTrack("Lead", { source: "newsletter" });
-      gtagConversion("newsletter", { value: 1.0, currency: "EUR" });
+      gtagConversion("newsletter", { value: 1.0, currency: "EUR" }, { email: value });
     } else {
       setError(n.error);
     }

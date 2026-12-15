@@ -105,7 +105,7 @@ function DevisForm() {
     if (res.ok) {
       setDone(true);
       pixelTrack("Lead", { content_name: form.machine_name || undefined }, eventId);
-      gtagConversion("devis", { value: 25.0, currency: "EUR" });
+      gtagConversion("devis", { value: 25.0, currency: "EUR" }, { email: form.email });
     } else setError(t.error);
   };
 

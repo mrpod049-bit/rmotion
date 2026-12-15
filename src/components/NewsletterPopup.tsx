@@ -120,7 +120,7 @@ export default function NewsletterPopup() {
       setDone(true);
       persistDone();
       pixelTrack("Lead", { source: "newsletter" });
-      gtagConversion("newsletter", { value: 1.0, currency: "EUR" });
+      gtagConversion("newsletter", { value: 1.0, currency: "EUR" }, { email: value });
     } else {
       setError(t.error);
     }
