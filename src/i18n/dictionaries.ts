@@ -116,6 +116,7 @@ const fr = {
     cgu: "CGU",
     privacy: "Confidentialité",
     legal: "Mentions légales",
+    cookies: "Gérer les cookies",
   },
   machines: {
     metaTitle: "Catalogue",
@@ -439,6 +440,7 @@ const en: Dictionary = {
     cgu: "Terms of use",
     privacy: "Privacy",
     legal: "Legal notice",
+    cookies: "Manage cookies",
   },
   machines: {
     metaTitle: "Catalogue",

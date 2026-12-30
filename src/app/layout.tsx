@@ -7,6 +7,7 @@ import BackgroundPattern from "@/components/BackgroundPattern";
 import { Analytics } from "@vercel/analytics/next";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleTag from "@/components/GoogleTag";
+import ClarityTag from "@/components/ClarityTag";
 import AttributionCapture from "@/components/AttributionCapture";
 import NewsletterPopup from "@/components/NewsletterPopup";
 import { getMachines } from "@/lib/catalog";
@@ -106,6 +107,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <Analytics />
         <GoogleTag />
+        <ClarityTag />
         <AttributionCapture />
         <MetaPixel />
         <NewsletterPopup />

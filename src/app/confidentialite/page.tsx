@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 
 export const metadata = {
   title: "Politique de confidentialité",
@@ -32,8 +33,8 @@ export default function ConfidentialitePage() {
         <h2>2. Données collectées</h2>
         <p>Nous collectons les données que vous nous transmettez volontairement via nos formulaires :</p>
         <ul>
-          <li><strong className="font-normal">Formulaire de contact</strong> : nom, adresse email, sujet, message.</li>
-          <li><strong className="font-normal">Demande de devis</strong> : nom, société, adresse email, téléphone, machine concernée, message.</li>
+          <li><strong className="font-normal">Formulaire de contact</strong>{" "}: nom, adresse email, sujet, message.</li>
+          <li><strong className="font-normal">Demande de devis</strong>{" "}: nom, société, adresse email, téléphone, machine concernée, message.</li>
         </ul>
         <p>
           Aucune donnée sensible n&apos;est demandée. Vous n&apos;êtes pas tenu de renseigner les champs facultatifs
@@ -42,7 +43,7 @@ export default function ConfidentialitePage() {
 
         <h2>3. Finalités et base légale</h2>
         <p>
-          Vos données sont utilisées exclusivement pour <strong className="font-normal">traiter votre demande</strong> (réponse à un message,
+          Vos données sont utilisées exclusivement pour <strong className="font-normal">traiter votre demande</strong>{" "}(réponse à un message,
           établissement d&apos;un devis) et vous <strong className="font-normal">recontacter</strong>. La base légale du traitement est votre
           consentement et/ou l&apos;intérêt légitime de Rmotion à répondre aux demandes commerciales.
         </p>
@@ -56,6 +57,9 @@ export default function ConfidentialitePage() {
           <li><strong className="font-normal">Vercel Inc.</strong> — hébergement du site et mesure d&apos;audience (États-Unis).</li>
           <li><strong className="font-normal">Neon</strong> — hébergement de la base de données, en région Europe (Francfort).</li>
           <li><strong className="font-normal">Resend</strong> — envoi des emails de notification liés à vos demandes (États-Unis).</li>
+          <li><strong className="font-normal">Google Ireland Ltd</strong> — mesure des annonces Google Ads, avec votre accord (voir section 6).</li>
+          <li><strong className="font-normal">Meta Platforms Ireland Ltd</strong> — mesure des publicités Facebook et Instagram, avec votre accord (voir section 6).</li>
+          <li><strong className="font-normal">Microsoft Corporation</strong> — Microsoft Clarity, analyse de l&apos;utilisation du site (États-Unis, voir section 6).</li>
         </ul>
         <p>
           Certains prestataires étant situés en dehors de l&apos;Union européenne, les transferts éventuels sont
@@ -71,10 +75,49 @@ export default function ConfidentialitePage() {
 
         <h2>6. Cookies et mesure d&apos;audience</h2>
         <p>
-          Le site utilise l&apos;outil de mesure d&apos;audience de Vercel, qui établit des statistiques de fréquentation
-          <strong className="font-normal"> anonymes</strong> (pages vues, provenance, type d&apos;appareil) sans déposer de cookie publicitaire ni
-          permettre de vous identifier. Aucune donnée n&apos;est exploitée à des fins publicitaires.
+          Lors de votre première visite, un bandeau vous permet d&apos;accepter ou de refuser les cookies. Refuser ne vous
+          empêche pas d&apos;utiliser le site. Vous pouvez changer d&apos;avis à tout moment grâce au lien
+          « <CookieSettingsLink label="Gérer les cookies" className="cursor-pointer underline" /> » en bas de chaque page.
         </p>
+
+        <h3>Mesure d&apos;audience, sans cookie</h3>
+        <ul>
+          <li>
+            <strong className="font-normal">Vercel</strong>{" "}: statistiques de fréquentation anonymes (pages vues, provenance, type
+            d&apos;appareil), sans cookie et sans vous identifier.
+          </li>
+          <li>
+            <strong className="font-normal">Microsoft Clarity</strong>{" "}: enregistre la manière dont les pages sont utilisées (clics,
+            défilement, mouvements de souris) afin d&apos;améliorer le site. Le contenu saisi dans les formulaires est masqué
+            et n&apos;est pas enregistré. Sans votre accord, Clarity ne dépose aucun cookie et chaque page vue est traitée
+            séparément.
+          </li>
+        </ul>
+
+        <h3>Cookies déposés uniquement avec votre accord</h3>
+        <ul>
+          <li>
+            <strong className="font-normal">Google Ads</strong>{" "}(Google Ireland Ltd) : mesurer les visites et les demandes issues de nos
+            annonces Google. Sans votre accord, aucun cookie Google n&apos;est déposé ; Google reçoit seulement des signaux
+            sans cookie (par exemple qu&apos;une page a été vue).
+          </li>
+          <li>
+            <strong className="font-normal">Meta</strong>{" "}(Meta Platforms Ireland Ltd) : mesurer l&apos;efficacité de nos publicités sur
+            Facebook et Instagram.
+          </li>
+          <li>
+            <strong className="font-normal">Microsoft Clarity</strong>{" "}: relier entre elles les pages d&apos;une même visite.
+          </li>
+        </ul>
+        <p>Ces cookies sont conservés 13 mois au maximum. Si vous retirez votre accord, ils sont supprimés.</p>
+
+        <h3>Origine de votre visite</h3>
+        <p>
+          Si vous arrivez sur le site depuis une publicité ou un lien de campagne, l&apos;identifiant de ce lien est
+          conservé dans votre navigateur. Il est joint à votre demande si vous remplissez un formulaire, afin que nous
+          sachions comment vous nous avez connus.
+        </p>
+        <p>Votre choix (accepter ou refuser) est mémorisé dans votre navigateur.</p>
 
         <h2>7. Sécurité</h2>
         <p>

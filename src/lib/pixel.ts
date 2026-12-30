@@ -36,10 +36,12 @@ function flush(): void {
   }
 }
 
-// Consentement refusé : on abandonne définitivement les événements en attente.
+// Consentement refusé (ou retiré via « Gérer les cookies ») : on abandonne les
+// événements en attente et, si le pixel était déjà chargé, on lui signale le retrait.
 export function denyPixel(): void {
   denied = true;
   pending.length = 0;
+  if (typeof window !== "undefined" && typeof window.fbq === "function") window.fbq("consent", "revoke");
 }
 
 // Injecte le code de base du pixel, l'initialise, puis vide la file d'attente (idempotent).
@@ -49,6 +51,8 @@ export function loadPixel(): void {
     denyPixel(); // pixel désactivé : on vide et on bloque la file d'attente
     return;
   }
+  denied = false; // nouvel accord après un éventuel retrait
+  if (window.fbq) window.fbq("consent", "grant");
   if (!window.fbq) {
     const fbq = function (...args: unknown[]) {
       if (fbq.callMethod) fbq.callMethod(...args);
@@ -72,7 +76,7 @@ export function loadPixel(): void {
 }
 
 // Déclenche un événement. Mis en file si le pixel n'est pas encore prêt ;
-// no-op définitif si le consentement a été refusé. `eventId` (optionnel) doit
+// no-op tant que le consentement est refusé. `eventId` (optionnel) doit
 // être identique à celui envoyé au serveur (CAPI) pour la déduplication Meta.
 export function pixelTrack(event: string, params?: Record<string, unknown>, eventId?: string): void {
   if (typeof window === "undefined" || denied || !META_PIXEL_ID) return;

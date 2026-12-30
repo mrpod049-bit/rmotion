@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { localizeHref } from "@/i18n/config";
 import { CONTACT, PENDING } from "@/lib/site-info";
 import { faqVisible } from "@/lib/landing";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 
 export default async function Footer() {
   const locale = await getLocale();
@@ -75,6 +76,8 @@ export default async function Footer() {
             <Link href={L("/confidentialite")} className={linkClass}>{t.privacy}</Link>
             <span aria-hidden="true">·</span>
             <Link href={L("/mentions-legales")} className={linkClass}>{t.legal}</Link>
+            <span aria-hidden="true">·</span>
+            <CookieSettingsLink label={t.cookies} className={`${linkClass} cursor-pointer`} />
           </span>
         </div>
       </div>

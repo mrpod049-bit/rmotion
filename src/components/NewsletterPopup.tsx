@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeFromPathname, localizeHref } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { pixelTrack } from "@/lib/pixel";
+import { CONSENT_KEY, pixelTrack } from "@/lib/pixel";
 import { gtagConversion } from "@/lib/gtag";
 
 // Clés localStorage : provenance Meta mémorisée + « déjà traité » (affiché une fois/visiteur).
@@ -60,7 +60,20 @@ export default function NewsletterPopup() {
     if (!eligible) return;
     armed.current = true;
 
+    // Le bandeau cookies passe d'abord : tant que le visiteur n'a ni accepté ni
+    // refusé, on reporte l'ouverture (nouvel essai toutes les 5 s) pour ne pas
+    // recouvrir le bandeau.
+    let retry: number | undefined;
     const trigger = () => {
+      let choiceMade = true;
+      try {
+        choiceMade = localStorage.getItem(CONSENT_KEY) !== null;
+      } catch {}
+      if (!choiceMade) {
+        window.clearTimeout(retry);
+        retry = window.setTimeout(trigger, 5000);
+        return;
+      }
       setOpen(true);
       cleanup();
     };
@@ -71,6 +84,7 @@ export default function NewsletterPopup() {
     document.addEventListener("mouseout", onMouseOut);
     function cleanup() {
       window.clearTimeout(timer);
+      window.clearTimeout(retry);
       document.removeEventListener("mouseout", onMouseOut);
     }
     return cleanup;
